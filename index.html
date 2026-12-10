@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Lima Indra Hebat! - SDN Taman Baru</title>
+    <!-- Menggunakan Google Fonts Fredoka & Nunito yang ramah anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS untuk layouting cepat & responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        skyBright: '#38BDF8',
+                        skyLight: '#E0F2FE',
+                        sunYellow: '#FACC15',
+                        sunLight: '#FEF9C3',
+                        leafGreen: '#4ADE80',
+                        leafDark: '#16A34A',
+                        tangerine: '#FB923C',
+                        tangerineDark: '#EA580C',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Desain Kartun 3D Ceria, Tombol Membulat, dan Animasi Lembut */
+        :root {
+            --bg-pattern: radial-gradient(#bae6fd 2px, transparent 2px);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+            background-image: var(--bg-pattern);
+            background-size: 28px 28px;
+            color: #1e293b;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, h4, .font-cartoon {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Kartu 3D Kartun */
+        .card-3d {
+            background: #ffffff;
+            border-radius: 28px;
+            border: 4px solid #e2e8f0;
+            box-shadow: 0 10px 0 #cbd5e1, 0 15px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .card-3d-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 0 #94a3b8, 0 20px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Tombol 3D Membulat */
+        .btn-3d {
+            font-family: 'Fredoka', sans-serif;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: 3px solid #7dd3fc;
+            box-shadow: 0 6px 0 #0369a1;
+        }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+            color: #422006;
+            border: 3px solid #fef08a;
+            box-shadow: 0 6px 0 #a16207;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+            color: white;
+            border: 3px solid #86efac;
+            box-shadow: 0 6px 0 #15803d;
+        }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            color: white;
+            border: 3px solid #fdba74;
+            box-shadow: 0 6px 0 #c2410c;
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
+            color: white;
+            border: 3px solid #e9d5ff;
+            box-shadow: 0 6px 0 #6b21a8;
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+            color: white;
+            border: 3px solid #fecaca;
+            box-shadow: 0 6px 0 #991b1b;
+        }
+
+        /* Animasi Mengambang & Denyut Lembut */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes bounceGentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            50% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        .animate-bounce-gentle {
+            animation: bounceGentle 2.5s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* Input ramah anak */
+        input[type="text"], textarea, select {
+            user-select: text;
+            border: 3px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+        }
+
+        /* Style Khusus Print LKPD & Sertifikat A4 */
+        @media print {
+            body {
+                background: white !important;
+                background-image: none !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-area {
+                box-shadow: none !important;
+                border: 2px solid #333 !important;
+                margin: 0 !important;
+                padding: 15px !important;
+                width: 100% !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Peringatan Jika Audio Tidak Didukung -->
+    <div id="audioWarningBanner" class="hidden bg-amber-100 border-b-4 border-amber-400 text-amber-900 px-4 py-2 text-center font-bold text-sm no-print">
+        ⚠️ Perangkat atau browser ini memiliki dukungan suara terbatas. Teks narasi tetap dapat dibaca dengan jelas!
+    </div>
+
+    <!-- HEADER NAVIGASI & STATUS PROGRES -->
+    <header id="mainHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-sky-300 shadow-md px-3 py-2 sm:px-6 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo & Identitas Sekolah -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('beranda')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-2xl shadow-md border-2 border-white">
+                    🔬
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold text-sky-700 leading-tight">PETUALANGAN LIMA INDRA</h1>
+                    <p class="text-xs font-bold text-orange-600">SDN TAMAN BARU • IPAS Kelas IV</p>
+                </div>
+            </div>
+
+            <!-- Indikator Progres Belajar & Bintang -->
+            <div class="flex items-center gap-2 sm:gap-3 bg-sky-50 px-3 py-1.5 rounded-2xl border-2 border-sky-200">
+                <div class="flex items-center gap-1" title="Total Skor Game">
+                    <span class="text-xl">⭐</span>
+                    <span id="headerScore" class="font-cartoon font-bold text-amber-600 text-base sm:text-lg">0</span>
+                </div>
+                <div class="h-5 w-0.5 bg-sky-200"></div>
+                <div class="flex flex-col">
+                    <div class="flex justify-between text-[11px] font-extrabold text-sky-800">
+                        <span>Progres Belajar</span>
+                        <span id="progressPercentText">0%</span>
+                    </div>
+                    <div class="w-24 sm:w-32 h-2.5 bg-sky-200 rounded-full overflow-hidden mt-0.5">
+                        <div id="progressBarFill" class="h-full bg-gradient-to-r from-green-400 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kontrol Audio Global & Bantuan -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button id="bgmToggleBtn" onclick="toggleBGM()" class="btn-3d btn-yellow px-3 py-1.5 text-xs sm:text-sm" title="Musik Latar ON/OFF">
+                    <span id="bgmIcon">🎵</span> <span class="hidden md:inline">Musik:</span> <span id="bgmStatus">OFF</span>
+                </button>
+                <button onclick="stopSpeech()" class="btn-3d btn-red px-2.5 py-1.5 text-xs sm:text-sm" title="Hentikan Suara Narasi">
+                    🔇 <span class="hidden sm:inline">Stop</span>
+                </button>
+                <button onclick="openHelpModal()" class="btn-3d btn-purple px-3 py-1.5 text-xs sm:text-sm" title="Bantuan Cepat">
+                    ❓ <span class="hidden sm:inline">Bantuan</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENU NAVIGASI UTAMA -->
+        <nav id="topNavBar" class="max-w-7xl mx-auto mt-2 pt-2 border-t-2 border-sky-100 flex items-center gap-1.5 overflow-x-auto pb-1">
+            <!-- Dirender dinamis oleh JS agar indikator centang hijau (sudah dikunjungi) selalu sinkron -->
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA DINAMIS -->
+    <main id="appContainer" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+        <!-- Halaman akan dirender di sini -->
+    </main>
+
+    <!-- KARAKTER PEMANDU MENGAMBANG (SISI) & PESAN MOTIVASI -->
+    <div id="sisiFloatingAssistant" class="fixed bottom-4 right-4 z-30 flex items-end gap-2 max-w-xs sm:max-w-sm no-print">
+        <div id="sisiSpeechBubble" class="bg-white border-4 border-amber-400 rounded-3xl p-3 shadow-xl text-xs sm:text-sm font-bold text-slate-700 relative transition-all duration-300">
+            <button onclick="toggleSisiBubble()" class="absolute -top-2 -left-2 w-6 h-6 bg-red-500 text-white rounded-full text-xs font-bold shadow">✕</button>
+            <p id="sisiMotivationText">Halo! Aku SISI. Yuk klik menu di atas untuk berpetualang mengenal panca indra!</p>
+            <div class="mt-1.5 flex gap-1.5">
+                <button onclick="speakCurrentMotivation()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 px-2 py-0.5 rounded-full text-xs font-extrabold">🔊 Dengarkan Sisi</button>
+                <button onclick="nextMotivation()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full text-xs font-extrabold">💡 Tips Lain</button>
+            </div>
+        </div>
+        <button onclick="toggleSisiBubble()" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-yellow-300 to-orange-400 border-4 border-white shadow-xl flex items-center justify-center animate-float shrink-0 cursor-pointer" title="Klik SISI Ilmuwan Cilik">
+            <!-- Avatar SVG SISI -->
+            <svg viewBox="0 0 100 100" class="w-14 h-14 sm:w-16 sm:h-16">
+                <circle cx="50" cy="54" r="32" fill="#FDE68A"/>
+                <!-- Rambut kartun -->
+                <path d="M18 48 C18 20, 82 20, 82 48 C78 32, 60 28, 50 32 C40 28, 22 32, 18 48 Z" fill="#451A03"/>
+                <circle cx="22" cy="36" r="10" fill="#451A03"/>
+                <circle cx="78" cy="36" r="10" fill="#451A03"/>
+                <!-- Kacamata Ilmuwan -->
+                <circle cx="38" cy="52" r="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/>
+                <circle cx="62" cy="52" r="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/>
+                <line x1="49" y1="52" x2="51" y2="52" stroke="#0284C7" stroke-width="3.5"/>
+                <!-- Bola Mata -->
+                <circle cx="39" cy="52" r="4.5" fill="#1E293B"/>
+                <circle cx="61" cy="52" r="4.5" fill="#1E293B"/>
+                <circle cx="40.5" cy="50.5" r="1.5" fill="#FFFFFF"/>
+                <circle cx="62.5" cy="50.5" r="1.5" fill="#FFFFFF"/>
+                <!-- Senyum Ceria -->
+                <path d="M40 68 Q50 77 60 68" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Pipi Merona -->
+                <circle cx="28" cy="61" r="4" fill="#FDA4AF" opacity="0.7"/>
+                <circle cx="72" cy="61" r="4" fill="#FDA4AF" opacity="0.7"/>
+                <!-- Jas Lab Putih -->
+                <path d="M25 86 Q50 78 75 86 L82 100 L18 100 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- MODAL BANTUAN / NOTIFIKASI KUSTOM (PENGGANTI ALERT) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="card-3d max-w-lg w-full p-6 bg-white relative animate-bounce-gentle">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3 mb-4">
+                <h3 id="modalTitle" class="text-2xl font-extrabold text-sky-700">Bantuan Petualangan</h3>
+                <button onclick="closeCustomModal()" class="w-9 h-9 rounded-full bg-red-100 hover:bg-red-200 text-red-600 font-extrabold text-lg">✕</button>
+            </div>
+            <div id="modalBody" class="text-slate-700 font-semibold space-y-3 text-base leading-relaxed"></div>
+            <div class="mt-6 text-right">
+                <button onclick="closeCustomModal()" class="btn-3d btn-blue px-6 py-2.5 text-base">Mengerti! 👍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t-4 border-sky-200 py-4 px-4 text-center text-xs sm:text-sm font-bold text-slate-600 no-print">
+        <p>Media Pembelajaran Interaktif (MPI) IPAS Kelas IV SD • <span class="text-sky-700">SDN TAMAN BARU</span></p>
+        <p class="text-orange-600 mt-0.5">Penyusun: Nelvia Ertika Santi • Tahun 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT LENGKAP -->
+    <script>
+        /* ==========================================================================
+           1. STATE & DATA UTAMA APLIKASI (OFFLINE SELF-CONTAINED)
+           ========================================================================== */
+        const STORAGE_KEY = 'mpi_panca_indra_sdn_taman_baru_v1';
+
+        const MENU_ITEMS = [
+            { id: 'beranda', label: 'Beranda', icon: '🏠' },
+            { id: 'petunjuk', label: 'Petunjuk', icon: '🧭' },
+            { id: 'materi', label: 'Materi', icon: '📚' },
+            { id: 'simulasi', label: 'Simulasi', icon: '🔬' },
+            { id: 'praktikum', label: 'Praktikum', icon: '🧪' },
+            { id: 'game', label: 'Game', icon: '🎮' },
+            { id: 'lkpd', label: 'LKPD', icon: '📝' },
+            { id: 'evaluasi', label: 'Evaluasi', icon: '🏆' },
+            { id: 'pengembang', label: 'Pengembang', icon: '👩‍🏫' }
+        ];
+
+        const MOTIVATIONS = [
+            "Halo teman-teman hebat! Setiap indra kita adalah anugerah Tuhan yang luar biasa. Ayo kita rawat dengan baik!",
+            "Tahukah kamu? Lidah bisa merasakan manis, asin, asam, pahit, dan umami di berbagai permukaannya!",
+            "Jangan lupa baca petunjuk keselamatan sebelum melakukan praktikum bersama Bapak/Ibu Guru ya!",
+            "Kumpulkan bintang sebanyak-banyaknya di menu Game dan raih nilai minimal 86 di Evaluasi untuk mendapat Sertifikat!",
+            "Membaca buku sebaiknya di tempat yang terang dan dengan jarak sekitar 30 sentimeter agar mata tetap sehat."
+        ];
+
+        let appState = {
+            currentMenu: 'beranda',
+            visitedMenus: ['beranda'],
+            completedMateri: [],
+            gameScores: { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0 },
+            lkpdData: {
+                nama: '',
+                kelas: 'IV (Empat)',
+                tanggal: new Date().toISOString().split('T')[0],
+                match1: '', match2: '', match3: '', match4: '', match5: '',
+                obs1: '', obs2: '', obs3: '',
+                prakMata: '', prakTelinga: '', prakHidung: '', prakLidah: '', prakKulit: '',
+                refleksi1: '', refleksi2: ''
+            },
+            devRefs: "1. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2021). Buku Panduan Guru & Siswa Ilmu Pengetahuan Alam dan Sosial (IPAS) untuk SD Kelas IV.\n2. Kurikulum Merdeka Capaian Pembelajaran IPAS Fase B.\n3. Sumber belajar interaktif SDN TAMAN BARU.",
+            motivationIdx: 0,
+            lastEvalScore: null,
+            lastEvalName: ''
+        };
+
+        // Muat progres dari localStorage jika tersedia
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                appState = { ...appState, ...parsed };
+            }
+        } catch (e) {
+            console.warn('LocalStorage tidak tersedia:', e);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                // Abaikan jika mode private browsing memblokir storage
+            }
+            updateHeaderStats();
+            renderTopNav();
+        }
+
+        /* ==========================================================================
+           2. SISTEM AUDIO (WEB SPEECH API & WEB AUDIO API SYNTHESIZER)
+           ========================================================================== */
+        let audioCtx = null;
+        let bgmPlaying = false;
+        let bgmInterval = null;
+        let selectedVoice = null;
+        let speechSupported = 'speechSynthesis' in window;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Memuat suara Bahasa Indonesia & memprioritaskan suara perempuan ramah anak
+        function loadVoices() {
+            if (!speechSupported) {
+                document.getElementById('audioWarningBanner').classList.remove('hidden');
+                return;
+            }
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                // Cari suara id-ID perempuan
+                const idVoices = voices.filter(v => v.lang.toLowerCase().includes('id'));
+                const femaleId = idVoices.find(v =>
+                    v.name.toLowerCase().includes('female') ||
+                    v.name.toLowerCase().includes('gadis') ||
+                    v.name.toLowerCase().includes('damayanti') ||
+                    v.name.toLowerCase().includes('google bahasa indonesia')
+                );
+                selectedVoice = femaleId || idVoices[0] || voices[0];
+            }
+        }
+
+        if (speechSupported) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        } else {
+            document.getElementById('audioWarningBanner').classList.remove('hidden');
+        }
+
+        function speakText(text) {
+            initAudioContext();
+            if (!speechSupported) {
+                showModal('Info Audio', 'Maaf, browser kamu tidak mendukung pembacaan suara otomatis. Silakan baca teks di layar ya!');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (selectedVoice) utterance.voice = selectedVoice;
+            utterance.lang = 'id-ID';
+            utterance.rate = 0.96; // Kecepatan ramah anak SD
+            utterance.pitch = 1.12; // Nada sedikit ceria
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function stopSpeech() {
+            if (speechSupported) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // Efek suara sintetis tanpa file eksternal (Web Audio API)
+        function playSFX(type) {
+            initAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+                osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.linearRampToValueAtTime(170, now + 0.25);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc.start(now);
+                osc.stop(now + 0.28);
+            } else if (type === 'win') {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = 'triangle';
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.frequency.setValueAtTime(freq, now + idx * 0.11);
+                    g.gain.setValueAtTime(0.16, now + idx * 0.11);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.3);
+                    o.start(now + idx * 0.11);
+                    o.stop(now + idx * 0.11 + 0.3);
+                });
+            }
+        }
+
+        // Efek suara lingkungan untuk Simulasi & Game Telinga (Sintetis)
+        function playEnvironmentalSound(soundId) {
+            initAudioContext();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            if (soundId === 'bel_sepeda') {
+                // Kring-kring!
+                [0, 0.22].forEach(offset => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(1450, now + offset);
+                    o.frequency.setValueAtTime(1950, now + offset + 0.05);
+                    g.gain.setValueAtTime(0.2, now + offset);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(now + offset); o.stop(now + offset + 0.18);
+                });
+            } else if (soundId === 'burung') {
+                // Cuit-cuit burung
+                [0, 0.25, 0.45].forEach(offset => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(2200, now + offset);
+                    o.frequency.exponentialRampToValueAtTime(3200, now + offset + 0.08);
+                    o.frequency.exponentialRampToValueAtTime(2400, now + offset + 0.15);
+                    g.gain.setValueAtTime(0.15, now + offset);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(now + offset); o.stop(now + offset + 0.16);
+                });
+            } else if (soundId === 'hujan_guntur') {
+                // Deru rendah petir
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sawtooth';
+                o.frequency.setValueAtTime(95, now);
+                o.frequency.linearRampToValueAtTime(45, now + 0.8);
+                g.gain.setValueAtTime(0.22, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(now); o.stop(now + 0.85);
+            } else if (soundId === 'piano') {
+                // Melodi Do-Mi-Sol-Do
+                [261.63, 329.63, 392.00, 523.25].forEach((f, i) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(f, now + i * 0.2);
+                    g.gain.setValueAtTime(0.2, now + i * 0.2);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.2 + 0.35);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(now + i * 0.2); o.stop(now + i * 0.2 + 0.35);
+                });
+            } else if (soundId === 'sirine') {
+                // Sirine ambulans
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(650, now);
+                o.frequency.linearRampToValueAtTime(950, now + 0.35);
+                o.frequency.linearRampToValueAtTime(650, now + 0.7);
+                g.gain.setValueAtTime(0.18, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(now); o.stop(now + 0.75);
+            }
+        }
+
+        // Musik Latar Ceria (Web Audio API Melody Loop)
+        function toggleBGM(forceOn = null) {
+            initAudioContext();
+            if (forceOn !== null) {
+                bgmPlaying = forceOn;
+            } else {
+                bgmPlaying = !bgmPlaying;
+            }
+
+            const statusEl = document.getElementById('bgmStatus');
+            const iconEl = document.getElementById('bgmIcon');
+
+            if (bgmPlaying) {
+                statusEl.textContent = 'ON';
+                iconEl.textContent = '🎶';
+                startBGMLoop();
+            } else {
+                statusEl.textContent = 'OFF';
+                iconEl.textContent = '🔇';
+                if (bgmInterval) clearInterval(bgmInterval);
+            }
+        }
+
+        function startBGMLoop() {
+            if (bgmInterval) clearInterval(bgmInterval);
+            const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+            let step = 0;
+            const playNote = () => {
+                if (!bgmPlaying || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(melody[step % melody.length], now);
+                g.gain.setValueAtTime(0.045, now); // Volume lembut agar tidak mengganggu narasi
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                o.connect(g);
+                g.connect(audioCtx.destination);
+                o.start(now);
+                o.stop(now + 0.36);
+                step++;
+            };
+            playNote();
+            bgmInterval = setInterval(playNote, 450);
+        }
+
+        /* ==========================================================================
+           3. NAVIGASI & PROGRES BELAJAR
+           ========================================================================== */
+        function navigateTo(menuId) {
+            playSFX('click');
+            stopSpeech();
+            appState.currentMenu = menuId;
+            if (!appState.visitedMenus.includes(menuId)) {
+                appState.visitedMenus.push(menuId);
+            }
+            saveState();
+            renderCurrentPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHeaderStats() {
+            const totalScore = Object.values(appState.gameScores).reduce((a, b) => a + b, 0);
+            document.getElementById('headerScore').textContent = totalScore;
+
+            const pct = Math.min(100, Math.round((appState.visitedMenus.length / MENU_ITEMS.length) * 100));
+            document.getElementById('progressPercentText').textContent = pct + '%';
+            document.getElementById('progressBarFill').style.width = pct + '%';
+        }
+
+        function renderTopNav() {
+            const navEl = document.getElementById('topNavBar');
+            navEl.innerHTML = MENU_ITEMS.map(item => {
+                const isActive = appState.currentMenu === item.id;
+                const isVisited = appState.visitedMenus.includes(item.id);
+                return `
+                    <button onclick="navigateTo('${item.id}')"
+                        class="px-3 py-1.5 rounded-full font-cartoon text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 border-2
+                        ${isActive
+                            ? 'bg-sky-600 text-white border-sky-700 shadow-md scale-105'
+                            : 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'}">
+                        <span>${item.icon}</span>
+                        <span>${item.label}</span>
+                        ${isVisited && !isActive ? '<span class="text-green-600 font-extrabold text-xs">✓</span>' : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderBackHomeBar(title) {
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5 bg-white/90 p-3 rounded-2xl border-2 border-sky-200 shadow-sm no-print">
+                    <div class="flex items-center gap-2">
+                        <button onclick="navigateTo('beranda')" class="btn-3d btn-yellow px-4 py-1.5 text-sm">
+                            ⬅️ Beranda
+                        </button>
+                        <h2 class="text-lg sm:text-2xl font-extrabold text-sky-800">${title}</h2>
+                    </div>
+                    <button onclick="navigateTo('materi')" class="btn-3d btn-blue px-4 py-1.5 text-xs sm:text-sm">
+                        📚 Ke Materi
+                    </button>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           4. DATA MATERI PANCA INDRA (5 INDRA LENGKAP + KUIS MINI)
+           ========================================================================== */
+        const MATERI_DATA = [
+            {
+                id: 'mata',
+                title: '1. MATA (Indra Penglihatan)',
+                emoji: '👁️',
+                color: 'from-sky-400 to-blue-600',
+                bgLight: 'bg-sky-50',
+                borderCol: 'border-sky-300',
+                svgIllustration: `
+                    <svg viewBox="0 0 220 120" class="w-48 h-28 mx-auto animate-bounce-gentle">
+                        <path d="M15 60 Q110 5 205 60 Q110 115 15 60 Z" fill="#FFFFFF" stroke="#0284C7" stroke-width="5"/>
+                        <circle cx="110" cy="60" r="30" fill="#38BDF8"/>
+                        <circle cx="110" cy="60" r="14" fill="#0F172A"/>
+                        <circle cx="118" cy="51" r="6" fill="#FFFFFF"/>
+                        <path d="M40 32 L30 18 M75 21 L70 6 M110 17 L110 2 M145 21 L150 6 M180 32 L190 18" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                `,
+                penjelasan: 'Mata adalah indra penglihatan yang membantu kita melihat keindahan dunia di sekitar, seperti mengenali warna pelangi, bentuk benda, ukuran, jarak, dan cahaya. Bagian luar mata meliputi alis, kelopak mata, dan bulu mata yang melindungi mata dari debu dan keringat. Bagian dalam mata meliputi kornea (bagian bening di depan), iris (bagian berwarna), pupil (lubang tempat masuknya cahaya), lensa mata, dan retina.',
+                contoh: 'Membaca buku cerita, melihat rambu lalu lintas di jalan, membedakan warna merah dan hijau, serta mengamati kupu-kupu di taman.',
+                perawatan: [
+                    'Membaca buku di tempat yang cukup cahaya (tidak terlalu redup atau menyilaukan).',
+                    'Menjaga jarak mata saat membaca buku atau menatap layar gawai/TV (minimal 30 cm).',
+                    'Tidak mengucek mata dengan tangan yang kotor.',
+                    'Makan makanan bergizi yang kaya Vitamin A seperti wortel, pepaya, dan bayam.'
+                ],
+                rangkuman: 'Mata berfungsi sebagai indra penglihatan untuk mengenali warna, bentuk, benda, dan cahaya. Mata dilindungi alis, kelopak, dan bulu mata, serta harus dijaga dengan membaca di tempat terang.',
+                kuis: [
+                    { q: 'Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk adalah...', opts: ['Alis', 'Pupil dan Iris', 'Bulu mata'], ans: 1 },
+                    { q: 'Jarak ideal mata saat membaca buku adalah sekitar...', opts: ['5 cm', '30 cm', '2 meter'], ans: 1 },
+                    { q: 'Sayuran yang baik untuk kesehatan mata karena kaya vitamin A adalah...', opts: ['Wortel', 'Kerupuk', 'Permen'], ans: 0 }
+                ]
+            },
+            {
+                id: 'telinga',
+                title: '2. TELINGA (Indra Pendengaran)',
+                emoji: '👂',
+                color: 'from-amber-400 to-orange-500',
+                bgLight: 'bg-amber-50',
+                borderCol: 'border-amber-300',
+                svgIllustration: `
+                    <svg viewBox="0 0 180 120" class="w-44 h-28 mx-auto animate-bounce-gentle">
+                        <path d="M75 15 C115 10, 130 45, 115 75 C105 95, 95 110, 75 105 C60 102, 58 88, 68 80" fill="#FDE68A" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M82 35 C100 35, 105 55, 92 68" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M35 45 Q22 60 35 75 M20 35 Q2 60 20 85" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                `,
+                penjelasan: 'Telinga adalah indra pendengaran sekaligus alat keseimbangan tubuh. Telinga terbagi menjadi tiga bagian utama: (1) Telinga luar: daun telinga untuk menangkap gelombang bunyi dan liang telinga. (2) Telinga tengah: gendang telinga yang bergetar saat terkena bunyi serta tiga tulang pendengaran. (3) Telinga dalam: rumah siput (koklea) yang mengubah getaran menjadi sinyal ke otak.',
+                contoh: 'Mendengar suara guru menjelaskan pelajaran, mendengarkan musik, mendengar kicau burung, dan mendengar bunyi bel sekolah.',
+                perawatan: [
+                    'Menghindari mendengarkan suara yang terlalu keras atau memakai earphone terlalu lama.',
+                    'Membersihkan daun telinga bagian luar dengan kain lembut yang bersih.',
+                    'Tidak memasukkan benda tajam atau korek kuping terlalu dalam ke lubang telinga.',
+                    'Segera periksa ke dokter THT jika telinga terasa sakit atau berdenging.'
+                ],
+                rangkuman: 'Telinga adalah indra pendengaran yang terdiri atas telinga luar, tengah, dan dalam. Gendang telinga bergetar saat menangkap bunyi. Hindari suara bising agar pendengaran tetap sehat.',
+                kuis: [
+                    { q: 'Bagian telinga luar yang berfungsi menangkap gelombang bunyi adalah...', opts: ['Daun telinga', 'Rumah siput', 'Gendang telinga'], ans: 0 },
+                    { q: 'Selaput tipis di telinga tengah yang bergetar saat menerima bunyi disebut...', opts: ['Daun telinga', 'Gendang telinga', 'Saluran napas'], ans: 1 },
+                    { q: 'Kebiasaan yang dapat merusak kesehatan telinga adalah...', opts: ['Membersihkan daun telinga', 'Mendengar musik terlalu keras', 'Periksa ke dokter'], ans: 1 }
+                ]
+            },
+            {
+                id: 'hidung',
+                title: '3. HIDUNG (Indra Penciuman)',
+                emoji: '👃',
+                color: 'from-emerald-400 to-green-600',
+                bgLight: 'bg-emerald-50',
+                borderCol: 'border-emerald-300',
+                svgIllustration: `
+                    <svg viewBox="0 0 180 120" class="w-44 h-28 mx-auto animate-bounce-gentle">
+                        <path d="M90 15 L72 75 Q65 92 82 95 Q90 98 98 95 Q115 92 108 75 L90 15" fill="#FDBA74" stroke="#16A34A" stroke-width="5" stroke-linejoin="round"/>
+                        <ellipse cx="81" cy="88" rx="5" ry="3" fill="#7C2D12"/>
+                        <ellipse cx="99" cy="88" rx="5" ry="3" fill="#7C2D12"/>
+                        <path d="M45 75 Q55 65 65 75 M135 75 Q125 65 115 75" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                `,
+                penjelasan: 'Hidung adalah indra penciuman (pembau) sekaligus pintu masuk udara pernapasan. Di dalam rongga hidung terdapat rambut-rambut halus untuk menyaring kotoran/debu, selaput lendir untuk menghangatkan udara, serta saraf pembau di bagian atas rongga hidung yang mengenali berbagai bau lalu mengirimkannya ke otak.',
+                contoh: 'Mencium harum bunga melati, mencium aroma masakan ibu di dapur, mencium bau segar kulit jeruk, dan mencium bau asap agar kita waspada.',
+                perawatan: [
+                    'Membersihkan rongga hidung secara lembut saat mandi atau dengan tisu bersih.',
+                    'Menggunakan masker saat berada di tempat berdebu atau berasap.',
+                    'Tidak memasukkan benda kecil ke dalam lubang hidung.',
+                    'Menutup hidung dan mulut dengan siku atau tisu saat bersin.'
+                ],
+                rangkuman: 'Hidung berfungsi sebagai indra penciuman untuk mengenali berbagai aroma dan menyaring udara pernapasan menggunakan rambut hidung serta selaput lendir.',
+                kuis: [
+                    { q: 'Bagian di dalam hidung yang berfungsi menyaring debu yang masuk adalah...', opts: ['Rambut hidung', 'Daun telinga', 'Kelopak'], ans: 0 },
+                    { q: 'Saat berada di jalan yang berdebu, sebaiknya kita memakai...', opts: ['Kacamata renang', 'Masker', 'Topi pantai'], ans: 1 },
+                    { q: 'Aroma bunga melati dan parfum termasuk contoh aroma yang...', opts: ['Harum / wangi', 'Busuk', 'Asin'], ans: 0 }
+                ]
+            },
+            {
+                id: 'lidah',
+                title: '4. LIDAH (Indra Pengecap)',
+                emoji: '👅',
+                color: 'from-rose-400 to-pink-600',
+                bgLight: 'bg-rose-50',
+                borderCol: 'border-rose-300',
+                svgIllustration: `
+                    <svg viewBox="0 0 180 120" class="w-44 h-28 mx-auto animate-bounce-gentle">
+                        <path d="M40 35 Q90 25 140 35 Q145 75 90 75 Q35 75 40 35 Z" fill="#881337"/>
+                        <path d="M62 45 L118 45 L118 82 C118 105, 62 105, 62 82 Z" fill="#FB7185" stroke="#E11D48" stroke-width="4"/>
+                        <line x1="90" y1="48" x2="90" y2="88" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="75" cy="65" r="2.5" fill="#FFE4E6"/>
+                        <circle cx="105" cy="65" r="2.5" fill="#FFE4E6"/>
+                        <circle cx="80" cy="80" r="2.5" fill="#FFE4E6"/>
+                        <circle cx="100" cy="80" r="2.5" fill="#FFE4E6"/>
+                    </svg>
+                `,
+                penjelasan: 'Lidah adalah indra pengecap yang memiliki bintil-bintil kecil bernama papila yang berisi kuncup pengecap. Lidah mampu mengenali lima rasa utama: manis, asin, asam, pahit, dan umami (gurih). Penting diketahui: kemampuan merasakan berbagai rasa tersebut melibatkan berbagai bagian permukaan lidah secara bersamaan, bukan terbagi-bagi secara kaku pada satu titik saja! Selain mengecap, lidah juga membantu mengaduk makanan dan berbicara.',
+                contoh: 'Merasakan manisnya madu dan buah mangga, asinnya garam, asamnya jeruk nipis, pahitnya jamu atau pare, serta gurih (umami) pada kaldu sup.',
+                perawatan: [
+                    'Menyikat gigi dan membersihkan permukaan lidah secara perlahan dengan pembersih lidah.',
+                    'Tidak makan atau minum sesuatu yang terlalu panas atau terlalu dingin agar papila tidak rusak.',
+                    'Minum air putih yang cukup setiap hari.',
+                    'Tidak mencicipi benda atau cairan yang tidak dikenal.'
+                ],
+                rangkuman: 'Lidah adalah indra pengecap yang mengenali rasa manis, asin, asam, pahit, dan umami di berbagai bagian permukaannya melalui kuncup pengecap (papila).',
+                kuis: [
+                    { q: 'Bintil-bintil kecil pada permukaan lidah yang berisi saraf pengecap disebut...', opts: ['Papila', 'Kornea', 'Koklea'], ans: 0 },
+                    { q: 'Bagaimana cara lidah merasakan rasa manis, asin, asam, pahit, dan umami?', opts: ['Hanya di satu titik khusus', 'Melibatkan berbagai bagian permukaan lidah', 'Hanya di ujung saja'], ans: 1 },
+                    { q: 'Rasa gurih pada kaldu ayam atau keju disebut juga rasa...', opts: ['Umami', 'Pahit', 'Asam'], ans: 0 }
+                ]
+            },
+            {
+                id: 'kulit',
+                title: '5. KULIT (Indra Peraba)',
+                emoji: '🖐️',
+                color: 'from-purple-400 to-indigo-600',
+                bgLight: 'bg-purple-50',
+                borderCol: 'border-purple-300',
+                svgIllustration: `
+                    <svg viewBox="0 0 180 120" class="w-44 h-28 mx-auto animate-bounce-gentle">
+                        <path d="M65 105 L65 65 L52 52 C48 48, 54 41, 59 45 L72 56 L72 25 C72 19, 80 19, 80 25 L80 50 L85 50 L85 18 C85 12, 93 12, 93 18 L93 50 L98 50 L98 22 C98 16, 106 16, 106 22 L106 54 L111 54 L111 32 C111 26, 119 26, 119 32 L119 72 C119 95, 105 105, 90 105 Z" fill="#FDE68A" stroke="#7C3AED" stroke-width="4" stroke-linejoin="round"/>
+                    </svg>
+                `,
+                penjelasan: 'Kulit adalah indra peraba yang membungkus seluruh permukaan tubuh kita. Di bawah lapisan kulit terdapat banyak ujung saraf peraba yang peka terhadap sentuhan, tekanan, nyeri, perubahan suhu (panas dan dingin), serta tekstur benda seperti halus, kasar, lembut, dan keras. Kulit juga melindungi tubuh dari kuman dan mengatur suhu tubuh melalui keringat.',
+                contoh: 'Merasakan lembutnya kapas dan bulu kucing, kasarnya permukaan batu bata atau kulit durian, dinginnya es batu, dan hangatnya sinar matahari pagi.',
+                perawatan: [
+                    'Mandi secara teratur dua kali sehari menggunakan sabun mandi yang bersih.',
+                    'Mencuci tangan dengan sabun dan air mengalir setelah bermain.',
+                    'Mengenakan pakaian yang bersih dan menyerap keringat.',
+                    'Melindungi kulit dari sinar matahari terik dan benda tajam atau panas.'
+                ],
+                rangkuman: 'Kulit adalah indra peraba yang peka terhadap sentuhan, tekanan, suhu (panas/dingin), dan tekstur (halus, kasar, lembut, keras).',
+                kuis: [
+                    { q: 'Indra yang membungkus seluruh tubuh dan peka terhadap suhu serta tekstur adalah...', opts: ['Kulit', 'Hidung', 'Telinga'], ans: 0 },
+                    { q: 'Saat memegang kapas dan batu bata, kulit dapat membedakan...', opts: ['Warna benda', 'Tekstur halus dan kasar', 'Aroma benda'], ans: 1 },
+                    { q: 'Cara menjaga kebersihan kulit yang benar adalah...', opts: ['Mandi 2 kali sehari dengan sabun', 'Bermain lumpur tanpa cuci tangan', 'Memegang panci panas'], ans: 0 }
+                ]
+            }
+        ];
+
+        let activeMateriIndex = 0;
+
+        function renderMateriPage() {
+            const m = MATERI_DATA[activeMateriIndex];
+            const narasiLengkap = `${m.title}. ${m.penjelasan} Contoh dalam kehidupan sehari-hari: ${m.contoh}. Cara merawat organ: ${m.perawatan.join('. ')}. Rangkuman: ${m.rangkuman}`;
+
+            return `
+                ${renderBackHomeBar('Materi Petualangan Lima Indra')}
+
+                <!-- Tab Pilihan 5 Indra -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+                    ${MATERI_DATA.map((item, idx) => `
+                        <button onclick="selectMateriTab(${idx})"
+                            class="card-3d p-3 text-center transition cursor-pointer
+                            ${idx === activeMateriIndex ? 'ring-4 ring-amber-400 bg-amber-50 scale-105' : 'bg-white hover:bg-sky-50'}">
+                            <div class="text-3xl sm:text-4xl mb-1">${item.emoji}</div>
+                            <div class="font-cartoon font-bold text-xs sm:text-sm text-slate-800">${item.id.toUpperCase()}</div>
+                            ${appState.completedMateri.includes(item.id) ? '<span class="inline-block mt-1 px-2 py-0.5 bg-green-100 text-green-700 rounded-full text-[10px] font-extrabold">Selesai ⭐</span>' : ''}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <!-- Konten Detail Materi Terpilih -->
+                <div class="card-3d p-5 sm:p-8 ${m.bgLight} border-4 ${m.borderCol}">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 pb-4 mb-5">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">${m.title}</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="speakText(\`${narasiLengkap.replace(/"/g, "'")}\`)" class="btn-3d btn-green px-4 py-2 text-sm">
+                                🔊 Putar Suara
+                            </button>
+                            <button onclick="speakText(\`${narasiLengkap.replace(/"/g, "'")}\`)" class="btn-3d btn-blue px-4 py-2 text-sm">
+                                🔁 Ulang Suara
+                            </button>
+                            <button onclick="stopSpeech()" class="btn-3d btn-red px-3 py-2 text-sm">
+                                ⏹️ Hentikan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                        <!-- Ilustrasi & Rangkuman -->
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-inner text-center">
+                                ${m.svgIllustration}
+                                <p class="text-xs font-extrabold text-slate-500 mt-2">Ilustrasi ${m.id.toUpperCase()}</p>
+                            </div>
+                            <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-4">
+                                <h4 class="font-cartoon font-bold text-amber-900 text-base mb-1">📌 Rangkuman Cepat:</h4>
+                                <p class="text-sm font-bold text-amber-950 leading-relaxed">${m.rangkuman}</p>
+                            </div>
+                        </div>
+
+                        <!-- Penjelasan, Contoh, Cara Merawat -->
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200">
+                                <h4 class="font-cartoon font-bold text-lg text-sky-700 mb-2">📖 Penjelasan & Fungsi:</h4>
+                                <p class="text-base font-semibold text-slate-700 leading-relaxed">${m.penjelasan}</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200">
+                                <h4 class="font-cartoon font-bold text-lg text-orange-600 mb-2">🌟 Contoh dalam Kehidupan Sehari-hari:</h4>
+                                <p class="text-base font-semibold text-slate-700 leading-relaxed">${m.contoh}</p>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200">
+                                <h4 class="font-cartoon font-bold text-lg text-green-700 mb-2">💚 Cara Menjaga & Merawat Kesehatan:</h4>
+                                <ul class="list-disc list-inside space-y-1.5 text-base font-semibold text-slate-700">
+                                    ${m.perawatan.map(p => `<li>${p}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kuis Kecil 3 Soal Latihan -->
+                    <div class="mt-8 bg-white rounded-3xl p-5 sm:p-6 border-4 border-sky-300">
+                        <h4 class="text-xl font-extrabold text-sky-800 mb-1">🎯 Kuis Kecil Latihan (${m.id.toUpperCase()})</h4>
+                        <p class="text-sm font-bold text-slate-500 mb-4">Jawab 3 soal berikut untuk menandai materi ini selesai!</p>
+                        <div class="space-y-4" id="miniQuizContainer">
+                            ${m.kuis.map((qItem, qIdx) => `
+                                <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-100">
+                                    <p class="font-extrabold text-slate-800 mb-2">${qIdx + 1}. ${qItem.q}</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        ${qItem.opts.map((opt, oIdx) => `
+                                            <button onclick="checkMiniQuiz('${m.id}', ${qIdx}, ${oIdx}, ${qItem.ans}, this)"
+                                                class="mini-opt-${qIdx} text-left px-4 py-2.5 rounded-xl bg-white border-2 border-slate-300 hover:border-sky-500 font-bold text-sm transition">
+                                                ${String.fromCharCode(65 + oIdx)}. ${opt}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                    <p id="miniFeedback-${qIdx}" class="mt-2 text-sm font-extrabold hidden"></p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectMateriTab(idx) {
+            playSFX('click');
+            stopSpeech();
+            activeMateriIndex = idx;
+            renderCurrentPage();
+        }
+
+        let miniQuizCorrectCount = {};
+        function checkMiniQuiz(materiId, qIdx, selectedIdx, correctIdx, btnEl) {
+            const buttons = document.querySelectorAll(`.mini-opt-${qIdx}`);
+            buttons.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById(`miniFeedback-${qIdx}`);
+            fb.classList.remove('hidden');
+
+            if (selectedIdx === correctIdx) {
+                playSFX('correct');
+                btnEl.classList.remove('bg-white', 'border-slate-300');
+                btnEl.classList.add('bg-green-500', 'text-white', 'border-green-700');
+                fb.textContent = '🎉 Hebat! Jawabanmu benar!';
+                fb.className = 'mt-2 text-sm font-extrabold text-green-700';
+
+                if (!miniQuizCorrectCount[materiId]) miniQuizCorrectCount[materiId] = new Set();
+                miniQuizCorrectCount[materiId].add(qIdx);
+
+                if (miniQuizCorrectCount[materiId].size >= 2 && !appState.completedMateri.includes(materiId)) {
+                    appState.completedMateri.push(materiId);
+                    saveState();
+                }
+            } else {
+                playSFX('wrong');
+                btnEl.classList.remove('bg-white', 'border-slate-300');
+                btnEl.classList.add('bg-red-500', 'text-white', 'border-red-700');
+                buttons[correctIdx].classList.add('bg-green-100', 'border-green-500');
+                fb.textContent = '💡 Belum tepat, jawaban yang benar sudah ditandai hijau ya!';
+                fb.className = 'mt-2 text-sm font-extrabold text-red-600';
+            }
+        }
+
+        /* ==========================================================================
+           5. MENU SIMULASI VIRTUAL (5 SIMULASI INTERAKTIF + SKOR + DISCLAIMER)
+           ========================================================================== */
+        let activeSimTab = 'mata';
+        let simScores = { mata: 0, telinga: 0, hidung: 0, lidah: 0, kulit: 0 };
+
+        function renderSimulasiPage() {
+            return `
+                ${renderBackHomeBar('Simulasi Virtual Lima Indra')}
+
+                <!-- Peringatan Edukatif Penting -->
+                <div class="bg-amber-100 border-4 border-amber-400 rounded-3xl p-4 mb-6 flex items-start gap-3 shadow-sm">
+                    <span class="text-3xl">⚠️</span>
+                    <div>
+                        <h3 class="font-cartoon font-bold text-amber-900 text-base sm:text-lg">Catatan Penting dari Ilmuwan SISI:</h3>
+                        <p class="text-sm sm:text-base font-bold text-amber-950">
+                            Simulasi virtual di layar ini membantu kita berlatih mengenali fungsi panca indra, tetapi <strong>tidak menggantikan pengalaman nyata</strong> saat mencium aroma, mengecap rasa makanan, dan menyentuh tekstur benda secara langsung!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilihan 5 Simulasi -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    ${[
+                        { id: 'mata', label: '👁️ Simulasi Mata' },
+                        { id: 'telinga', label: '👂 Simulasi Telinga' },
+                        { id: 'hidung', label: '👃 Simulasi Hidung' },
+                        { id: 'lidah', label: '👅 Simulasi Lidah' },
+                        { id: 'kulit', label: '🖐️ Simulasi Kulit' }
+                    ].map(s => `
+                        <button onclick="switchSimTab('${s.id}')"
+                            class="btn-3d px-4 py-2.5 text-sm sm:text-base ${activeSimTab === s.id ? 'btn-orange scale-105' : 'btn-blue'}">
+                            ${s.label} (Skor: ${simScores[s.id]})
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="simContentArea" class="card-3d p-5 sm:p-8 bg-white">
+                    ${renderActiveSimulation()}
+                </div>
+            `;
+        }
+
+        function switchSimTab(tabId) {
+            playSFX('click');
+            activeSimTab = tabId;
+            renderCurrentPage();
+        }
+
+        function renderActiveSimulation() {
+            if (activeSimTab === 'mata') {
+                return `
+                    <h3 class="text-2xl font-extrabold text-sky-700 mb-2">👁️ Simulasi Mata: Cari Perbedaan & Kenali Warna</h3>
+                    <p class="font-bold text-slate-600 mb-5">Amati dua gambar taman di bawah ini dengan teliti, lalu jawab pertanyaan pengamatan warna dan perbedaannya!</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-sky-100 p-4 rounded-3xl border-4 border-sky-300 text-center">
+                            <p class="font-cartoon font-bold text-sky-900 mb-2">GAMBAR A</p>
+                            <svg viewBox="0 0 260 150" class="w-full max-w-xs mx-auto bg-sky-200 rounded-2xl">
+                                <rect x="0" y="105" width="260" height="45" fill="#4ADE80"/>
+                                <circle cx="45" cy="38" r="20" fill="#FACC15"/>
+                                <polygon points="130,45 95,80 165,80" fill="#EF4444"/>
+                                <rect x="105" y="80" width="50" height="35" fill="#FEF08A"/>
+                                <rect x="122" y="92" width="16" height="23" fill="#92400E"/>
+                                <circle cx="215" cy="85" r="14" fill="#F43F5E"/>
+                                <rect x="213" y="98" width="4" height="18" fill="#15803D"/>
+                            </svg>
+                        </div>
+                        <div class="bg-sky-100 p-4 rounded-3xl border-4 border-sky-300 text-center">
+                            <p class="font-cartoon font-bold text-sky-900 mb-2">GAMBAR B</p>
+                            <svg viewBox="0 0 260 150" class="w-full max-w-xs mx-auto bg-sky-200 rounded-2xl">
+                                <rect x="0" y="105" width="260" height="45" fill="#4ADE80"/>
+                                <circle cx="45" cy="38" r="20" fill="#FB923C"/>
+                                <polygon points="130,45 95,80 165,80" fill="#3B82F6"/>
+                                <rect x="105" y="80" width="50" height="35" fill="#FEF08A"/>
+                                <rect x="122" y="92" width="16" height="23" fill="#92400E"/>
+                                <!-- Bunga hilang di Gambar B -->
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 bg-sky-50 rounded-2xl border-2 border-sky-200">
+                            <p class="font-extrabold mb-2">1. Apa perbedaan warna atap rumah pada Gambar A dan Gambar B?</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="answerSim('mata', 50, true, 'simMataFb1')" class="btn-3d btn-green px-4 py-2 text-sm">Gambar A Merah, Gambar B Biru</button>
+                                <button onclick="answerSim('mata', 0, false, 'simMataFb1')" class="btn-3d btn-yellow px-4 py-2 text-sm">Keduanya berwarna Ungu</button>
+                            </div>
+                            <p id="simMataFb1" class="mt-2 font-extrabold text-sm"></p>
+                        </div>
+                        <div class="p-4 bg-sky-50 rounded-2xl border-2 border-sky-200">
+                            <p class="font-extrabold mb-2">2. Benda apa yang ada di sebelah kanan rumah pada Gambar A tetapi tidak ada di Gambar B?</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="answerSim('mata', 0, false, 'simMataFb2')" class="btn-3d btn-yellow px-4 py-2 text-sm">Mobil polisi</button>
+                                <button onclick="answerSim('mata', 50, true, 'simMataFb2')" class="btn-3d btn-green px-4 py-2 text-sm">Bunga berwarna merah muda</button>
+                            </div>
+                            <p id="simMataFb2" class="mt-2 font-extrabold text-sm"></p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (activeSimTab === 'telinga') {
+                const sounds = [
+                    { id: 'bel_sepeda', label: 'Suara 1', ans: 'Bel Sepeda (Kring-kring)', opts: ['Bel Sepeda (Kring-kring)', 'Petir / Guntur', 'Sirine Ambulans'] },
+                    { id: 'burung', label: 'Suara 2', ans: 'Kicau Burung', opts: ['Piano', 'Kicau Burung', 'Bel Sepeda (Kring-kring)'] },
+                    { id: 'hujan_guntur', label: 'Suara 3', ans: 'Petir / Guntur', opts: ['Kicau Burung', 'Piano', 'Petir / Guntur'] }
+                ];
+                return `
+                    <h3 class="text-2xl font-extrabold text-orange-600 mb-2">👂 Simulasi Telinga: Dengarkan & Tebak Sumber Bunyi</h3>
+                    <p class="font-bold text-slate-600 mb-5">Klik tombol speaker untuk mendengarkan bunyi, lalu pilih sumber bunyi yang tepat!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${sounds.map((s, idx) => `
+                            <div class="p-4 bg-amber-50 rounded-3xl border-2 border-amber-300 text-center space-y-3">
+                                <div class="text-4xl">🔊</div>
+                                <h4 class="font-cartoon font-bold text-lg text-amber-900">${s.label}</h4>
+                                <button onclick="playEnvironmentalSound('${s.id}')" class="btn-3d btn-orange px-4 py-2 text-sm w-full">▶️ Putar Bunyi</button>
+                                <div class="space-y-1.5 text-left">
+                                    ${s.opts.map(opt => `
+                                        <button onclick="answerSim('telinga', 35, ${opt === s.ans}, 'simTelFb${idx}')"
+                                            class="w-full px-3 py-2 rounded-xl bg-white border-2 border-amber-200 hover:bg-amber-100 font-bold text-xs sm:text-sm">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <p id="simTelFb${idx}" class="font-extrabold text-xs"></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (activeSimTab === 'hidung') {
+                const items = [
+                    { icon: '🌸', name: 'Bunga Melati', ans: 'Harum / Wangi', opts: ['Harum / Wangi', 'Asap Menyengat', 'Bau Sampah'] },
+                    { icon: '🗑️', name: 'Sampah Basah', ans: 'Bau Tidak Sedap / Busuk', opts: ['Harum / Wangi', 'Bau Tidak Sedap / Busuk', 'Aroma Kopi'] },
+                    { icon: '🍊', name: 'Kulit Jeruk Segar', ans: 'Aroma Segar Buah', opts: ['Bau Asap', 'Aroma Segar Buah', 'Bau Tanah'] }
+                ];
+                return `
+                    <h3 class="text-2xl font-extrabold text-green-700 mb-2">👃 Simulasi Hidung: Cocokkan Benda dengan Aromanya</h3>
+                    <p class="font-bold text-slate-600 mb-5">Pilih aroma yang biasa dihasilkan oleh benda-benda berikut ini!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${items.map((it, idx) => `
+                            <div class="p-5 bg-emerald-50 rounded-3xl border-2 border-emerald-300 text-center space-y-3">
+                                <div class="text-5xl">${it.icon}</div>
+                                <h4 class="font-cartoon font-bold text-lg text-emerald-900">${it.name}</h4>
+                                <div class="space-y-2">
+                                    ${it.opts.map(opt => `
+                                        <button onclick="answerSim('hidung', 35, ${opt === it.ans}, 'simHidFb${idx}')"
+                                            class="w-full px-3 py-2 rounded-xl bg-white border-2 border-emerald-200 hover:bg-emerald-100 font-bold text-sm">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <p id="simHidFb${idx}" class="font-extrabold text-xs"></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (activeSimTab === 'lidah') {
+                const foods = [
+                    { icon: '🍯', name: 'Madu Murni', ans: 'Manis', opts: ['Manis', 'Pahit', 'Asin'] },
+                    { icon: '🍋', name: 'Jeruk Nipis', ans: 'Asam', opts: ['Manis', 'Asam', 'Umami'] },
+                    { icon: '🧂', name: 'Garam Dapur', ans: 'Asin', opts: ['Pahit', 'Asam', 'Asin'] },
+                    { icon: '🍲', name: 'Sup Kaldu Ayam', ans: 'Umami (Gurih)', opts: ['Pahit', 'Umami (Gurih)', 'Asam'] }
+                ];
+                return `
+                    <h3 class="text-2xl font-extrabold text-rose-600 mb-2">👅 Simulasi Lidah: Cocokkan Makanan dengan Rasanya</h3>
+                    <p class="font-bold text-slate-600 mb-5">Pilih rasa utama yang dikecap oleh lidah saat mencicipi makanan ini!</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${foods.map((f, idx) => `
+                            <div class="p-4 bg-rose-50 rounded-3xl border-2 border-rose-300 text-center space-y-3">
+                                <div class="text-5xl">${f.icon}</div>
+                                <h4 class="font-cartoon font-bold text-lg text-rose-900">${f.name}</h4>
+                                <div class="space-y-1.5">
+                                    ${f.opts.map(opt => `
+                                        <button onclick="answerSim('lidah', 25, ${opt === f.ans}, 'simLidFb${idx}')"
+                                            class="w-full px-3 py-2 rounded-xl bg-white border-2 border-rose-200 hover:bg-rose-100 font-bold text-sm">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <p id="simLidFb${idx}" class="font-extrabold text-xs"></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (activeSimTab === 'kulit') {
+                const textures = [
+                    { icon: '☁️', name: 'Kapas Putih', ans: 'Lembut & Ringan', opts: ['Lembut & Ringan', 'Kasar & Tajam', 'Keras & Dingin'] },
+                    { icon: '🧱', name: 'Batu Bata', ans: 'Kasar & Keras', opts: ['Halus & Licin', 'Kasar & Keras', 'Lembut'] },
+                    { icon: '🧊', name: 'Es Batu', ans: 'Dingin & Licin', opts: ['Panas & Kasar', 'Dingin & Licin', 'Lembut'] }
+                ];
+                return `
+                    <h3 class="text-2xl font-extrabold text-purple-700 mb-2">🖐️ Simulasi Kulit: Cocokkan Benda dengan Teksturnya</h3>
+                    <p class="font-bold text-slate-600 mb-5">Pilih tekstur atau suhu yang dirasakan oleh indra peraba (kulit)!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${textures.map((t, idx) => `
+                            <div class="p-5 bg-purple-50 rounded-3xl border-2 border-purple-300 text-center space-y-3">
+                                <div class="text-5xl">${t.icon}</div>
+                                <h4 class="font-cartoon font-bold text-lg text-purple-900">${t.name}</h4>
+                                <div class="space-y-2">
+                                    ${t.opts.map(opt => `
+                                        <button onclick="answerSim('kulit', 35, ${opt === t.ans}, 'simKulFb${idx}')"
+                                            class="w-full px-3 py-2 rounded-xl bg-white border-2 border-purple-200 hover:bg-purple-100 font-bold text-sm">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <p id="simKulFb${idx}" class="font-extrabold text-xs"></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function answerSim(simKey, pts, isCorrect, feedbackId) {
+            const fb = document.getElementById(feedbackId);
+            if (!fb) return;
+            if (isCorrect) {
+                playSFX('correct');
+                simScores[simKey] = Math.min(100, simScores[simKey] + pts);
+                fb.textContent = '✅ Benar sekali! Hebat!';
+                fb.className = 'mt-2 font-extrabold text-xs sm:text-sm text-green-700';
+            } else {
+                playSFX('wrong');
+                fb.textContent = '❌ Kurang tepat, coba pilih jawaban lainnya ya!';
+                fb.className = 'mt-2 font-extrabold text-xs sm:text-sm text-red-600';
+            }
+            // Perbarui skor pada tombol tab tanpa mereset feedback
+            const tabBtns = document.querySelectorAll('#appContainer button');
+            tabBtns.forEach(btn => {
+                if (btn.textContent.includes('Simulasi Mata')) btn.textContent = `👁️ Simulasi Mata (Skor: ${simScores.mata})`;
+                if (btn.textContent.includes('Simulasi Telinga')) btn.textContent = `👂 Simulasi Telinga (Skor: ${simScores.telinga})`;
+                if (btn.textContent.includes('Simulasi Hidung')) btn.textContent = `👃 Simulasi Hidung (Skor: ${simScores.hidung})`;
+                if (btn.textContent.includes('Simulasi Lidah')) btn.textContent = `👅 Simulasi Lidah (Skor: ${simScores.lidah})`;
+                if (btn.textContent.includes('Simulasi Kulit')) btn.textContent = `🖐️ Simulasi Kulit (Skor: ${simScores.kulit})`;
+            });
+        }
+
+        /* ==========================================================================
+           6. MENU PRAKTIKUM (5 PRAKTIKUM LENGKAP + PERINGATAN KESELAMATAN)
+           ========================================================================== */
+        const PRAKTIKUM_DATA = [
+            {
+                id: 'prakMata',
+                title: '1. Praktikum Mata: Mengamati Warna dan Bentuk Benda',
+                tujuan: 'Mengamati perbedaan warna dan bentuk berbagai benda di sekitar kelas menggunakan indra penglihatan.',
+                alat: 'Pensil warna, bola kecil, buku tulis, daun hijau, dan kertas lipat warna-warni.',
+                langkah: [
+                    'Letakkan semua benda di atas meja dengan pencahayaan kelas yang terang.',
+                    'Amati warna dan bentuk setiap benda secara bergantian dari jarak baca yang aman (30 cm).',
+                    'Catat hasil pengamatanmu pada kolom di bawah ini.'
+                ],
+                pertanyaan: 'Bagaimana mata dapat membedakan warna merah dan hijau pada benda? Mengapa ruangan harus terang saat mengamati?',
+                kesimpulan: 'Mata membutuhkan cahaya agar dapat melihat bentuk dan membedakan warna benda dengan jelas.'
+            },
+            {
+                id: 'prakTelinga',
+                title: '2. Praktikum Telinga: Menebak Sumber Bunyi',
+                tujuan: 'Mengidentifikasi arah dan sumber bunyi menggunakan indra pendengaran.',
+                alat: 'Penutup mata (kain bersih), sendok logam, gelas plastik, bel kecil, dan tepuk tangan.',
+                langkah: [
+                    'Satu siswa menutup mata dengan kain bersih dengan didampingi guru.',
+                    'Teman kelompok membunyikan alat secara bergantian dari arah depan, kiri, atau kanan.',
+                    'Siswa yang ditutup matanya menebak benda apa yang dibunyikan dan dari arah mana suara berasal.'
+                ],
+                pertanyaan: 'Bagian telinga manakah yang pertama kali menangkap gelombang bunyi dari temanmu?',
+                kesimpulan: 'Daun telinga menangkap gelombang bunyi sehingga kita dapat mengenali jenis suara dan arah sumber bunyi.'
+            },
+            {
+                id: 'prakHidung',
+                title: '3. Praktikum Hidung: Mengenali Aroma Bunga dan Kulit Jeruk',
+                tujuan: 'Mengenali perbedaan aroma alami secara aman menggunakan indra penciuman.',
+                alat: 'Bunga melati/mawar segar, potongan kulit jeruk segar, dan daun pandan.',
+                langkah: [
+                    'Cuci tangan terlebih dahulu sebelum memegang bahan.',
+                    'Dekatkan bahan secara perlahan ke dekat hidung (jangan menempel langsung ke lubang hidung) lalu hirup udara pelan-pelan.',
+                    'Bandingkan aroma masing-masing bahan dan tuliskan hasilnya.'
+                ],
+                pertanyaan: 'Apakah setiap bahan memiliki aroma yang berbeda? Bagaimana cara menjaga kebersihan hidung setelah kegiatan?',
+                kesimpulan: 'Hidung memiliki saraf pembau yang dapat membedakan berbagai macam aroma alami di sekitar kita.'
+            },
+            {
+                id: 'prakLidah',
+                title: '4. Praktikum Lidah: Mengenali Rasa Makanan Aman',
+                tujuan: 'Membedakan rasa manis, asin, asam, dan gurih menggunakan bahan makanan aman yang disiapkan guru.',
+                alat: 'Gula pasir (manis), garam dapur sedikit (asin), air perasan jeruk manis/nipis encer (asam), biskuit gurih (umami), sendok bersih, dan air putih.',
+                langkah: [
+                    'Pastikan siswa tidak memiliki alergi makanan tertentu dan sudah mencuci tangan.',
+                    'Cicipi sedikit demi sedikit bahan yang telah disiapkan guru menggunakan sendok bersih masing-masing.',
+                    'Minum air putih setiap kali berganti bahan makanan agar rasa sebelumnya netral.'
+                ],
+                pertanyaan: 'Rasa apa saja yang berhasil kamu kenali? Apakah lidahmu merasakan rasa tersebut di berbagai bagian permukaan lidah?',
+                kesimpulan: 'Lidah mampu mengecap berbagai macam rasa (manis, asin, asam, pahit, umami) melalui papila di permukaan lidah.'
+            },
+            {
+                id: 'prakKulit',
+                title: '5. Praktikum Kulit: Membandingkan Tekstur Benda',
+                tujuan: 'Membandingkan tekstur halus, kasar, lembut, dan keras menggunakan indra peraba.',
+                alat: 'Kapas putih, kain katun halus, spons cuci piring, dan batu kali yang halus.',
+                langkah: [
+                    'Pastikan semua benda bersih dan tidak tajam.',
+                    'Raba permukaan kapas, kain, spons, dan batu halus menggunakan ujung jari tangan.',
+                    'Bandingkan perbedaan tekstur dan kekerasan setiap benda.'
+                ],
+                pertanyaan: 'Benda manakah yang terasa paling lembut dan benda manakah yang terasa paling keras?',
+                kesimpulan: 'Kulit ujung jari sangat peka untuk membedakan tekstur halus, kasar, lembut, dan keras pada benda.'
+            }
+        ];
+
+        function renderPraktikumPage() {
+            return `
+                ${renderBackHomeBar('Praktikum Seru Lima Indra')}
+
+                <!-- Kotak Peringatan Keselamatan Wajib -->
+                <div class="bg-red-50 border-4 border-red-400 rounded-3xl p-5 mb-6 shadow-md">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-3xl">🚨</span>
+                        <h3 class="text-xl font-extrabold text-red-700">ATURAN KESELAMATAN PRAKTIKUM (WAJIB DIPATUHI!)</h3>
+                    </div>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm sm:text-base font-bold text-red-900 list-disc list-inside">
+                        <li>Selalu lakukan praktikum di bawah <strong>pengawasan Bapak/Ibu Guru</strong>.</li>
+                        <li>Jaga <strong>kebersihan tangan</strong> (cuci tangan sebelum dan sesudah praktikum).</li>
+                        <li><strong>DILARANG</strong> menggunakan bahan berbahaya, tajam, beracun, atau terlalu panas.</li>
+                        <li><strong>DILARANG</strong> mencicipi atau mencium benda yang tidak dikenal.</li>
+                        <li>Beritahu guru jika kamu memiliki <strong>alergi makanan</strong> tertentu sebelum praktikum lidah.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-6">
+                    ${PRAKTIKUM_DATA.map(p => `
+                        <div class="card-3d p-5 sm:p-6 bg-white">
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-sky-800 mb-3">${p.title}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base mb-4">
+                                <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                                    <p class="font-extrabold text-sky-900">🎯 Tujuan:</p>
+                                    <p class="font-semibold text-slate-700 mb-2">${p.tujuan}</p>
+                                    <p class="font-extrabold text-sky-900">🧰 Alat & Bahan Aman:</p>
+                                    <p class="font-semibold text-slate-700">${p.alat}</p>
+                                </div>
+                                <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-200">
+                                    <p class="font-extrabold text-amber-900 mb-1">👣 Langkah Kerja:</p>
+                                    <ol class="list-decimal list-inside space-y-1 font-semibold text-slate-700">
+                                        ${p.langkah.map(l => `<li>${l}</li>`).join('')}
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- Kolom Hasil Pengamatan Terhubung dengan LKPD -->
+                            <div class="bg-green-50 p-4 rounded-2xl border-2 border-green-300 space-y-3">
+                                <label class="block font-extrabold text-green-900">✍️ Kolom Hasil Pengamatan Siswa (Otomatis tersimpan ke LKPD):</label>
+                                <textarea rows="2" class="w-full bg-white text-sm"
+                                    placeholder="Tuliskan hasil pengamatanmu di sini..."
+                                    onchange="updateLkpdField('${p.id}', this.value)">${appState.lkpdData[p.id] || ''}</textarea>
+                                <div class="text-xs sm:text-sm font-bold text-slate-700">
+                                    <p><span class="text-orange-600 font-extrabold">❓ Pertanyaan Diskusi:</span> ${p.pertanyaan}</p>
+                                    <p class="mt-1"><span class="text-green-700 font-extrabold">💡 Kesimpulan:</span> ${p.kesimpulan}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           7. MENU GAME (5 GAME EDUKASI BERFUNGSI PENUH + SKOR + NYAWA + BINTANG)
+           ========================================================================== */
+        let activeGameId = 'g1';
+        let gameSession = {
+            score: 0,
+            lives: 3,
+            qIndex: 0,
+            finished: false,
+            selectedLeft: null,
+            matchedPairs: []
+        };
+
+        function startGame(gId) {
+            playSFX('click');
+            activeGameId = gId;
+            gameSession = {
+                score: 0,
+                lives: 3,
+                qIndex: 0,
+                finished: false,
+                selectedLeft: null,
+                matchedPairs: []
+            };
+            renderCurrentPage();
+        }
+
+        function recordGameHighScore(gId, score) {
+            if (score > (appState.gameScores[gId] || 0)) {
+                appState.gameScores[gId] = score;
+                saveState();
+            }
+        }
+
+        function renderGamePage() {
+            const gamesList = [
+                { id: 'g1', name: '1. Pasangkan Indraku', icon: '🔗' },
+                { id: 'g2', name: '2. Tebak Suara', icon: '🎵' },
+                { id: 'g3', name: '3. Siapa Aku?', icon: '🕵️' },
+                { id: 'g4', name: '4. Kelompokkan Benda', icon: '🧺' },
+                { id: 'g5', name: '5. Petualangan Kuis', icon: '🚀' }
+            ];
+
+            return `
+                ${renderBackHomeBar('Arena Game Lima Indra')}
+
+                <!-- Pilihan 5 Game -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+                    ${gamesList.map(g => `
+                        <button onclick="startGame('${g.id}')"
+                            class="card-3d p-3 text-center cursor-pointer transition
+                            ${activeGameId === g.id ? 'bg-amber-100 ring-4 ring-orange-400 scale-105' : 'bg-white hover:bg-sky-50'}">
+                            <div class="text-3xl mb-1">${g.icon}</div>
+                            <div class="font-cartoon font-bold text-xs sm:text-sm text-slate-800">${g.name}</div>
+                            <div class="text-xs font-extrabold text-amber-600 mt-1">Rekor: ⭐ ${appState.gameScores[g.id] || 0}</div>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <!-- Area Bermain -->
+                <div class="card-3d p-5 sm:p-8 bg-white">
+                    ${renderActiveGameBoard()}
+                </div>
+            `;
+        }
+
+        function renderGameHeader(title, subtitle) {
+            const hearts = '❤️'.repeat(Math.max(0, gameSession.lives)) + '🖤'.repeat(Math.max(0, 3 - gameSession.lives));
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-200 pb-4 mb-5">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-sky-800">${title}</h3>
+                        <p class="text-sm font-bold text-slate-500">${subtitle}</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-sky-50 px-4 py-2 rounded-2xl border-2 border-sky-200">
+                        <div class="font-extrabold text-base">Kesempatan: <span>${hearts}</span></div>
+                        <div class="font-extrabold text-base text-amber-600">Skor: ⭐ ${gameSession.score}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGameEndScreen(maxScore) {
+            recordGameHighScore(activeGameId, gameSession.score);
+            const stars = gameSession.score >= maxScore * 0.8 ? '⭐⭐⭐' : (gameSession.score >= maxScore * 0.5 ? '⭐⭐' : '⭐');
+            return `
+                <div class="text-center py-8 space-y-4">
+                    <div class="text-6xl animate-bounce">${stars}</div>
+                    <h3 class="text-3xl font-extrabold text-sky-800">Permainan Selesai!</h3>
+                    <p class="text-xl font-bold text-slate-700">Skor Kamu: <span class="text-orange-600 font-extrabold">${gameSession.score}</span></p>
+                    <p class="text-sm font-bold text-green-700">Skor terbaikmu sudah tersimpan otomatis!</p>
+                    <button onclick="startGame('${activeGameId}')" class="btn-3d btn-green px-8 py-3 text-lg">
+                        🔄 Main Lagi
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderActiveGameBoard() {
+            // GAME 1: Pasangkan Indraku
+            if (activeGameId === 'g1') {
+                const pairs = [
+                    { id: 'mata', left: '👁️ Mata', right: 'Melihat warna pelangi dan membaca buku' },
+                    { id: 'telinga', left: '👂 Telinga', right: 'Mendengar kicau burung dan musik' },
+                    { id: 'hidung', left: '👃 Hidung', right: 'Mencium harum bunga melati' },
+                    { id: 'lidah', left: '👅 Lidah', right: 'Mengecap manisnya madu dan asinnya garam' },
+                    { id: 'kulit', left: '🖐️ Kulit', right: 'Merasakan lembutnya kapas dan dinginnya es' }
+                ];
+
+                if (gameSession.finished || gameSession.lives <= 0 || gameSession.matchedPairs.length === pairs.length) {
+                    return renderGameEndScreen(100);
+                }
+
+                // Urutan kanan diacak tetap
+                const rightOrder = [pairs[2], pairs[0], pairs[4], pairs[1], pairs[3]];
+
+                return `
+                    ${renderGameHeader('🔗 Game 1: Pasangkan Indraku', 'Klik nama organ di sebelah kiri, lalu klik fungsinya yang sesuai di sebelah kanan!')}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <p class="font-cartoon font-bold text-sky-700">ORGAN INDRA:</p>
+                            ${pairs.map(p => {
+                                const isDone = gameSession.matchedPairs.includes(p.id);
+                                const isSel = gameSession.selectedLeft === p.id;
+                                return `
+                                    <button onclick="selectG1Left('${p.id}')" ${isDone ? 'disabled' : ''}
+                                        class="w-full p-4 rounded-2xl border-3 font-extrabold text-left text-base transition
+                                        ${isDone ? 'bg-green-100 border-green-400 text-green-800 opacity-70' :
+                                          isSel ? 'bg-amber-200 border-orange-500 scale-102' : 'bg-sky-50 border-sky-200 hover:bg-sky-100'}">
+                                        ${p.left} ${isDone ? '✅' : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div class="space-y-3">
+                            <p class="font-cartoon font-bold text-orange-600">FUNGSI INDRA:</p>
+                            ${rightOrder.map(p => {
+                                const isDone = gameSession.matchedPairs.includes(p.id);
+                                return `
+                                    <button onclick="selectG1Right('${p.id}')" ${isDone ? 'disabled' : ''}
+                                        class="w-full p-4 rounded-2xl border-3 font-bold text-left text-sm sm:text-base transition
+                                        ${isDone ? 'bg-green-100 border-green-400 text-green-800 opacity-70' : 'bg-orange-50 border-orange-200 hover:bg-orange-100'}">
+                                        ${p.right}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // GAME 2: Tebak Suara
+            if (activeGameId === 'g2') {
+                const questions = [
+                    { sound: 'piano', title: 'Dengarkan nada musik ini! Alat musik apakah ini?', opts: ['Piano / Melodi Nada', 'Sirine Ambulans', 'Petir'], ans: 0 },
+                    { sound: 'sirine', title: 'Bunyi apakah yang terdengar nyaring naik-turun ini?', opts: ['Kicau Burung', 'Sirine Ambulans', 'Bel Sepeda'], ans: 1 },
+                    { sound: 'bel_sepeda', title: 'Suara kring-kring ini berasal dari...', opts: ['Bel Sepeda', 'Hujan Deras', 'Piano'], ans: 0 },
+                    { sound: 'burung', title: 'Suara merdu di pagi hari ini adalah...', opts: ['Guntur', 'Sirine', 'Kicau Burung'], ans: 2 }
+                ];
+
+                if (gameSession.finished || gameSession.lives <= 0 || gameSession.qIndex >= questions.length) {
+                    return renderGameEndScreen(100);
+                }
+
+                const curr = questions[gameSession.qIndex];
+                return `
+                    ${renderGameHeader('🎵 Game 2: Tebak Suara', `Soal ${gameSession.qIndex + 1} dari ${questions.length}`)}
+                    <div class="text-center max-w-xl mx-auto space-y-5">
+                        <button onclick="playEnvironmentalSound('${curr.sound}')" class="btn-3d btn-orange px-8 py-4 text-xl animate-glow">
+                            🔊 Dengarkan Suara
+                        </button>
+                        <p class="text-lg font-extrabold text-slate-800">${curr.title}</p>
+                        <div class="grid grid-cols-1 gap-3">
+                            ${curr.opts.map((opt, idx) => `
+                                <button onclick="answerMultiChoiceGame(${idx === curr.ans}, 25, ${questions.length})"
+                                    class="p-4 rounded-2xl bg-sky-50 hover:bg-sky-200 border-2 border-sky-300 font-extrabold text-base">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // GAME 3: Siapa Aku? (Teka-teki)
+            if (activeGameId === 'g3') {
+                const riddles = [
+                    { clue: 'Aku punya bulu halus untuk menyaring debu. Aku bisa tahu kalau Ibu sedang menggoreng ikan di dapur. Siapakah aku?', opts: ['Telinga', 'Hidung', 'Kulit'], ans: 1 },
+                    { clue: 'Aku punya bintil-bintil kecil bernama papila. Aku membantu kamu menikmati manisnya es krim. Siapakah aku?', opts: ['Lidah', 'Mata', 'Hidung'], ans: 0 },
+                    { clue: 'Aku membungkus seluruh tubuhmu. Aku langsung tahu kalau air mandi terasa dingin atau hangat. Siapakah aku?', opts: ['Mata', 'Telinga', 'Kulit'], ans: 2 },
+                    { clue: 'Aku dilindungi oleh alis dan kelopak. Tanpa cahaya, aku sulit melihat warna benda. Siapakah aku?', opts: ['Mata', 'Lidah', 'Kulit'], ans: 0 }
+                ];
+
+                if (gameSession.finished || gameSession.lives <= 0 || gameSession.qIndex >= riddles.length) {
+                    return renderGameEndScreen(100);
+                }
+
+                const curr = riddles[gameSession.qIndex];
+                return `
+                    ${renderGameHeader('🕵️ Game 3: Siapa Aku?', `Teka-teki ${gameSession.qIndex + 1} dari ${riddles.length}`)}
+                    <div class="max-w-xl mx-auto text-center space-y-5">
+                        <div class="bg-purple-50 border-4 border-purple-300 rounded-3xl p-6">
+                            <p class="text-lg sm:text-xl font-extrabold text-purple-950 leading-relaxed">"${curr.clue}"</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            ${curr.opts.map((opt, idx) => `
+                                <button onclick="answerMultiChoiceGame(${idx === curr.ans}, 25, ${riddles.length})"
+                                    class="btn-3d btn-purple py-3 px-4 text-base">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // GAME 4: Kelompokkan Benda
+            if (activeGameId === 'g4') {
+                const items = [
+                    { emoji: '🌈', name: 'Pelangi di Langit', ans: 'Mata' },
+                    { emoji: '🔔', name: 'Loncing Sekolah', ans: 'Telinga' },
+                    { emoji: '🌺', name: 'Parfum & Bunga Mawar', ans: 'Hidung' },
+                    { emoji: '🍋', name: 'Rasa Asam Jeruk Nipis', ans: 'Lidah' },
+                    { emoji: '🌵', name: 'Duri Kaktus yang Tajam', ans: 'Kulit' }
+                ];
+
+                if (gameSession.finished || gameSession.lives <= 0 || gameSession.qIndex >= items.length) {
+                    return renderGameEndScreen(100);
+                }
+
+                const curr = items[gameSession.qIndex];
+                const choices = ['Mata', 'Telinga', 'Hidung', 'Lidah', 'Kulit'];
+                return `
+                    ${renderGameHeader('🧺 Game 4: Kelompokkan Benda', `Benda ${gameSession.qIndex + 1} dari ${items.length}`)}
+                    <div class="max-w-xl mx-auto text-center space-y-5">
+                        <div class="bg-emerald-50 border-4 border-emerald-300 rounded-3xl p-6">
+                            <div class="text-6xl mb-2">${curr.emoji}</div>
+                            <h4 class="text-2xl font-extrabold text-emerald-900">${curr.name}</h4>
+                            <p class="text-sm font-bold text-slate-600 mt-1">Indra utama apa yang digunakan untuk mengenali hal di atas?</p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2.5">
+                            ${choices.map(ch => `
+                                <button onclick="answerMultiChoiceGame('${ch}' === '${curr.ans}', 20, ${items.length})"
+                                    class="btn-3d btn-green px-5 py-3 text-base">
+                                    ${ch}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // GAME 5: Petualangan Kuis Bertingkat
+            if (activeGameId === 'g5') {
+                const stages = [
+                    { level: 'Level 1 (Mudah)', q: 'Jumlah panca indra manusia ada...', opts: ['3', '5', '7'], ans: 1 },
+                    { level: 'Level 2 (Sedang)', q: 'Bagian telinga yang berbentuk seperti rumah siput disebut...', opts: ['Koklea', 'Pupil', 'Papila'], ans: 0 },
+                    { level: 'Level 3 (Tantangan)', q: 'Rasa gurih pada makanan seperti kaldu dan keju disebut rasa...', opts: ['Asam', 'Pahit', 'Umami'], ans: 2 },
+                    { level: 'Level 4 (Juara)', q: 'Mengapa kita tidak boleh membaca buku sambil tiduran di tempat gelap?', opts: ['Membuat mata cepat lelah dan rusak', 'Membuat telinga sakit', 'Membuat kulit gatal'], ans: 0 }
+                ];
+
+                if (gameSession.finished || gameSession.lives <= 0 || gameSession.qIndex >= stages.length) {
+                    return renderGameEndScreen(100);
+                }
+
+                const curr = stages[gameSession.qIndex];
+                return `
+                    ${renderGameHeader('🚀 Game 5: Petualangan Kuis Bertingkat', curr.level)}
+                    <div class="max-w-xl mx-auto space-y-5">
+                        <div class="bg-sky-50 border-4 border-sky-300 rounded-3xl p-6 text-center">
+                            <span class="inline-block px-3 py-1 bg-amber-300 text-amber-950 rounded-full text-xs font-extrabold mb-2">${curr.level}</span>
+                            <h4 class="text-xl font-extrabold text-slate-800">${curr.q}</h4>
+                        </div>
+                        <div class="space-y-3">
+                            ${curr.opts.map((opt, idx) => `
+                                <button onclick="answerMultiChoiceGame(${idx === curr.ans}, 25, ${stages.length})"
+                                    class="w-full p-4 rounded-2xl bg-white hover:bg-amber-50 border-3 border-slate-300 hover:border-amber-400 font-extrabold text-left text-base">
+                                    ${String.fromCharCode(65 + idx)}. ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function selectG1Left(id) {
+            playSFX('click');
+            gameSession.selectedLeft = id;
+            renderCurrentPage();
+        }
+
+        function selectG1Right(rightId) {
+            if (!gameSession.selectedLeft) {
+                showModal('Pilih Organ Dulu', 'Klik salah satu organ indra di kolom sebelah kiri terlebih dahulu ya!');
+                return;
+            }
+            if (gameSession.selectedLeft === rightId) {
+                playSFX('correct');
+                gameSession.matchedPairs.push(rightId);
+                gameSession.score += 20;
+                gameSession.selectedLeft = null;
+                if (gameSession.matchedPairs.length === 5) {
+                    playSFX('win');
+                    gameSession.finished = true;
+                }
+            } else {
+                playSFX('wrong');
+                gameSession.lives -= 1;
+                gameSession.selectedLeft = null;
+                if (gameSession.lives <= 0) {
+                    gameSession.finished = true;
+                }
+            }
+            renderCurrentPage();
+        }
+
+        function answerMultiChoiceGame(isCorrect, points, totalQ) {
+            if (isCorrect) {
+                playSFX('correct');
+                gameSession.score += points;
+                gameSession.qIndex += 1;
+                if (gameSession.qIndex >= totalQ) {
+                    playSFX('win');
+                    gameSession.finished = true;
+                }
+            } else {
+                playSFX('wrong');
+                gameSession.lives -= 1;
+                if (gameSession.lives <= 0) {
+                    gameSession.finished = true;
+                } else {
+                    gameSession.qIndex += 1;
+                    if (gameSession.qIndex >= totalQ) gameSession.finished = true;
+                }
+            }
+            renderCurrentPage();
+        }
+
+        /* ==========================================================================
+           8. MENU LKPD (LEMBAR KERJA PESERTA DIDIK + SIMPAN + CETAK A4)
+           ========================================================================== */
+        function renderLkpdPage() {
+            const d = appState.lkpdData;
+            return `
+                ${renderBackHomeBar('LKPD Detektif Lima Indra')}
+
+                <!-- Tombol Aksi LKPD -->
+                <div class="flex flex-wrap gap-3 mb-5 no-print">
+                    <button onclick="saveLkpdAction()" class="btn-3d btn-green px-5 py-2.5 text-sm sm:text-base">
+                        💾 SIMPAN JAWABAN
+                    </button>
+                    <button onclick="printLkpdA4()" class="btn-3d btn-blue px-5 py-2.5 text-sm sm:text-base">
+                        🖨️ CETAK LKPD (Format A4)
+                    </button>
+                    <button onclick="printLkpdA4()" class="btn-3d btn-orange px-5 py-2.5 text-sm sm:text-base">
+                        📄 UNDUH PDF (Simpan sebagai PDF)
+                    </button>
+                </div>
+
+                <!-- Lembar Kerja Format A4 -->
+                <div id="lkpdPrintableArea" class="card-3d print-only-area p-6 sm:p-8 bg-white space-y-6">
+                    <div class="border-b-4 border-sky-500 pb-4 text-center">
+                        <span class="inline-block px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-extrabold mb-1">LEMBAR KERJA PESERTA DIDIK (LKPD) • IPAS KELAS IV</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-900">PETUALANGAN DETEKTIF LIMA INDRA</h2>
+                        <p class="text-sm font-bold text-slate-600">SDN TAMAN BARU • Penyusun: Nelvia Ertika Santi</p>
+                    </div>
+
+                    <!-- Identitas Siswa -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                        <div>
+                            <label class="block text-xs font-extrabold text-sky-900 mb-1">Nama Detektif (Siswa):</label>
+                            <input type="text" class="w-full bg-white text-sm" placeholder="Tulis nama lengkap..."
+                                value="${d.nama}" onchange="updateLkpdField('nama', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-sky-900 mb-1">Kelas:</label>
+                            <input type="text" class="w-full bg-white text-sm"
+                                value="${d.kelas}" onchange="updateLkpdField('kelas', this.value)">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-sky-900 mb-1">Tanggal Kegiatan:</label>
+                            <input type="text" class="w-full bg-white text-sm"
+                                value="${d.tanggal}" onchange="updateLkpdField('tanggal', this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Kegiatan 1: Mencocokkan Organ & Fungsi -->
+                    <div>
+                        <h3 class="text-lg font-extrabold text-sky-800 mb-2">Kegiatan 1: Mencocokkan Organ dan Fungsinya</h3>
+                        <p class="text-sm font-bold text-slate-600 mb-3">Pilih fungsi yang tepat untuk setiap alat indra berikut!</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${[
+                                { key: 'match1', label: '1. Mata 👁️' },
+                                { key: 'match2', label: '2. Telinga 👂' },
+                                { key: 'match3', label: '3. Hidung 👃' },
+                                { key: 'match4', label: '4. Lidah 👅' },
+                                { key: 'match5', label: '5. Kulit 🖐️' }
+                            ].map(item => `
+                                <div class="flex items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border-2 border-slate-200">
+                                    <span class="font-extrabold text-sm">${item.label}</span>
+                                    <select class="bg-white text-xs sm:text-sm max-w-[210px]" onchange="updateLkpdField('${item.key}', this.value)">
+                                        <option value="">-- Pilih Fungsi --</option>
+                                        <option value="Indra Penglihatan" ${d[item.key] === 'Indra Penglihatan' ? 'selected' : ''}>Indra Penglihatan</option>
+                                        <option value="Indra Pendengaran" ${d[item.key] === 'Indra Pendengaran' ? 'selected' : ''}>Indra Pendengaran</option>
+                                        <option value="Indra Penciuman" ${d[item.key] === 'Indra Penciuman' ? 'selected' : ''}>Indra Penciuman</option>
+                                        <option value="Indra Pengecap" ${d[item.key] === 'Indra Pengecap' ? 'selected' : ''}>Indra Pengecap</option>
+                                        <option value="Indra Peraba" ${d[item.key] === 'Indra Peraba' ? 'selected' : ''}>Indra Peraba</option>
+                                    </select>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Kegiatan 2: Pengamatan Benda Sekitar -->
+                    <div>
+                        <h3 class="text-lg font-extrabold text-orange-700 mb-2">Kegiatan 2: Detektif Pengamatan Benda di Sekitar Kelas/Rumah</h3>
+                        <p class="text-sm font-bold text-slate-600 mb-2">Amati 3 benda di sekitarmu, lalu tuliskan ciri-cirinya (warna, bau, atau teksturnya)!</p>
+                        <div class="space-y-2">
+                            <input type="text" class="w-full text-sm" placeholder="Benda 1 (Contoh: Penghapus karet - warna putih, tekstur lembut)"
+                                value="${d.obs1}" onchange="updateLkpdField('obs1', this.value)">
+                            <input type="text" class="w-full text-sm" placeholder="Benda 2..."
+                                value="${d.obs2}" onchange="updateLkpdField('obs2', this.value)">
+                            <input type="text" class="w-full text-sm" placeholder="Benda 3..."
+                                value="${d.obs3}" onchange="updateLkpdField('obs3', this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Kegiatan 3: Tabel Hasil Praktikum -->
+                    <div>
+                        <h3 class="text-lg font-extrabold text-green-700 mb-2">Kegiatan 3: Tabel Hasil Praktikum Lima Indra</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border-2 border-slate-300 text-sm">
+                                <thead>
+                                    <tr class="bg-green-100 text-green-950">
+                                        <th class="border-2 border-slate-300 p-2 text-left w-1/4">Indra</th>
+                                        <th class="border-2 border-slate-300 p-2 text-left">Hasil Pengamatan Praktikum</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${[
+                                        { key: 'prakMata', label: 'Mata (Warna & Bentuk)' },
+                                        { key: 'prakTelinga', label: 'Telinga (Sumber Bunyi)' },
+                                        { key: 'prakHidung', label: 'Hidung (Aroma)' },
+                                        { key: 'prakLidah', label: 'Lidah (Rasa Makanan)' },
+                                        { key: 'prakKulit', label: 'Kulit (Tekstur Benda)' }
+                                    ].map(row => `
+                                        <tr>
+                                            <td class="border-2 border-slate-300 p-2 font-extrabold bg-slate-50">${row.label}</td>
+                                            <td class="border-2 border-slate-300 p-1.5">
+                                                <input type="text" class="w-full border-none bg-transparent text-sm" placeholder="Isi hasil pengamatan..."
+                                                    value="${d[row.key]}" onchange="updateLkpdField('${row.key}', this.value)">
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Kegiatan 4: Pertanyaan Refleksi -->
+                    <div>
+                        <h3 class="text-lg font-extrabold text-purple-700 mb-2">Kegiatan 4: Refleksi Petualangan</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-700 mb-1">1. Kegiatan indra manakah yang paling seru menurutmu hari ini? Mengapa?</label>
+                                <textarea rows="2" class="w-full text-sm" placeholder="Tuliskan pendapatmu..."
+                                    onchange="updateLkpdField('refleksi1', this.value)">${d.refleksi1}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-700 mb-1">2. Tuliskan 2 kebiasaan baik yang akan kamu lakukan mulai hari ini untuk merawat panca indramu!</label>
+                                <textarea rows="2" class="w-full text-sm" placeholder="Tuliskan janji baikmu..."
+                                    onchange="updateLkpdField('refleksi2', this.value)">${d.refleksi2}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateLkpdField(field, value) {
+            appState.lkpdData[field] = value;
+            saveState();
+        }
+
+        function saveLkpdAction() {
+            playSFX('correct');
+            saveState();
+            showModal('LKPD Tersimpan! 💾', 'Jawaban LKPD Petualangan Detektif Lima Indra berhasil disimpan di perangkat ini. Kamu bisa mencetak atau menyimpannya sebagai PDF kapan saja!');
+        }
+
+        function printLkpdA4() {
+            playSFX('click');
+            saveState();
+            window.print();
+        }
+
+        /* ==========================================================================
+           9. MENU EVALUASI (20 SOAL: 10 PG, 5 BENAR-SALAH, 5 MENCOCOKKAN + SERTIFIKAT)
+           ========================================================================== */
+        const EVAL_QUESTIONS = [
+            // 10 Pilihan Ganda (0 - 9)
+            { type: 'pg', q: 'Alat indra manusia yang berfungsi untuk melihat warna, bentuk, dan cahaya adalah...', opts: ['Telinga', 'Mata', 'Hidung', 'Kulit'], ans: 1, exp: 'Mata adalah indra penglihatan yang peka terhadap cahaya sehingga kita dapat melihat warna dan bentuk.' },
+            { type: 'pg', q: 'Bagian mata yang berupa lubang hitam di tengah iris dan berfungsi mengatur cahaya masuk adalah...', opts: ['Pupil', 'Alis', 'Kornea', 'Bulu mata'], ans: 0, exp: 'Pupil membesar saat tempat gelap dan mengecil saat tempat terang untuk mengatur cahaya masuk.' },
+            { type: 'pg', q: 'Cara menjaga kesehatan mata yang benar saat membaca buku adalah...', opts: ['Membaca sambil tiduran', 'Membaca di tempat gelap', 'Membaca di tempat terang dengan jarak sekitar 30 cm', 'Menatap layar HP terlalu dekat'], ans: 2, exp: 'Cahaya yang cukup dan jarak baca 30 cm menjaga otot mata tidak cepat lelah.' },
+            { type: 'pg', q: 'Bagian telinga yang berfungsi menangkap gelombang bunyi dari luar adalah...', opts: ['Rumah siput', 'Daun telinga', 'Tulang martil', 'Saluran eustachius'], ans: 1, exp: 'Daun telinga berbentuk corong untuk mengumpulkan gelombang bunyi menuju liang telinga.' },
+            { type: 'pg', q: 'Getaran bunyi di telinga tengah akan diterima oleh selaput tipis yang bernama...', opts: ['Gendang telinga', 'Papila', 'Retina', 'Kelopak'], ans: 0, exp: 'Gendang telinga bergetar saat gelombang bunyi masuk.' },
+            { type: 'pg', q: 'Di dalam rongga hidung terdapat rambut-rambut halus yang berguna untuk...', opts: ['Mengecap rasa manis', 'Menyaring debu dan kotoran', 'Mengatur keseimbangan', 'Menghasilkan keringat'], ans: 1, exp: 'Rambut hidung dan selaput lendir menyaring debu agar udara pernapasan lebih bersih.' },
+            { type: 'pg', q: 'Bintil-bintil kecil pada permukaan lidah yang mengandung kuncup pengecap disebut...', opts: ['Koklea', 'Papila', 'Kornea', 'Pori-pori'], ans: 1, exp: 'Papila adalah tonjolan kecil di permukaan lidah tempat kuncup saraf pengecap berada.' },
+            { type: 'pg', q: 'Rasa gurih yang ditemukan pada kaldu ayam, keju, dan jamur disebut rasa...', opts: ['Pahit', 'Asam', 'Umami', 'Asin'], ans: 2, exp: 'Lima rasa dasar yang dikenali lidah adalah manis, asin, asam, pahit, dan umami (gurih).' },
+            { type: 'pg', q: 'Indra peraba manusia yang membungkus seluruh tubuh dan peka terhadap sentuhan serta suhu adalah...', opts: ['Lidah', 'Kulit', 'Hidung', 'Telinga'], ans: 1, exp: 'Kulit memiliki ujung saraf peraba yang peka terhadap suhu, tekanan, dan tekstur.' },
+            { type: 'pg', q: 'Saat memegang kapas dan amplas, kulit dapat membedakan...', opts: ['Tekstur lembut dan kasar', 'Aroma wangi dan busuk', 'Suara keras dan pelan', 'Warna terang dan gelap'], ans: 0, exp: 'Kapas bertekstur lembut sedangkan amplas bertekstur kasar.' },
+
+            // 5 Benar - Salah (10 - 14)
+            { type: 'bs', q: 'Pernyataan: Kemampuan lidah merasakan rasa manis, asin, asam, pahit, dan umami melibatkan berbagai bagian permukaan lidah, bukan terbagi secara kaku pada satu titik saja.', opts: ['Benar', 'Salah'], ans: 0, exp: 'Benar! Penelitian modern membuktikan berbagai bagian permukaan lidah dapat merasakan kelima rasa tersebut.' },
+            { type: 'bs', q: 'Pernyataan: Membersihkan lubang telinga bagian dalam menggunakan benda tajam atau lidi sangat dianjurkan setiap hari.', opts: ['Benar', 'Salah'], ans: 1, exp: 'Salah! Benda tajam dapat melukai liang telinga bahkan merobek gendang telinga.' },
+            { type: 'bs', q: 'Pernyataan: Makanan yang kaya vitamin A seperti wortel baik untuk menjaga kesehatan mata.', opts: ['Benar', 'Salah'], ans: 0, exp: 'Benar! Vitamin A membantu menjaga kesehatan retina dan penglihatan.' },
+            { type: 'bs', q: 'Pernyataan: Kulit hanya dapat merasakan rasa manis dan pahit pada makanan.', opts: ['Benar', 'Salah'], ans: 1, exp: 'Salah! Mengecap rasa makanan adalah fungsi lidah, sedangkan kulit adalah indra peraba.' },
+            { type: 'bs', q: 'Pernyataan: Memakai masker saat berada di tempat berdebu membantu melindungi hidung dan saluran pernapasan.', opts: ['Benar', 'Salah'], ans: 0, exp: 'Benar! Masker mencegah debu dan polusi terhirup masuk ke hidung.' },
+
+            // 5 Mencocokkan (15 - 19)
+            { type: 'match', q: 'Cocokkan: Organ yang digunakan untuk mencium aroma harum bunga melati adalah...', opts: ['Mata', 'Telinga', 'Hidung', 'Lidah', 'Kulit'], ans: 2, exp: 'Hidung adalah indra penciuman yang mengenali aroma.' },
+            { type: 'match', q: 'Cocokkan: Organ yang digunakan untuk merasakan dinginnya es batu saat dipegang adalah...', opts: ['Mata', 'Telinga', 'Hidung', 'Lidah', 'Kulit'], ans: 4, exp: 'Kulit adalah indra peraba yang peka terhadap suhu dingin dan panas.' },
+            { type: 'match', q: 'Cocokkan: Organ yang digunakan untuk mendengar bunyi bel istirahat sekolah adalah...', opts: ['Mata', 'Telinga', 'Hidung', 'Lidah', 'Kulit'], ans: 1, exp: 'Telinga adalah indra pendengaran.' },
+            { type: 'match', q: 'Cocokkan: Organ yang digunakan untuk membedakan rasa asam jeruk dan manisnya madu adalah...', opts: ['Mata', 'Telinga', 'Hidung', 'Lidah', 'Kulit'], ans: 3, exp: 'Lidah adalah indra pengecap rasa.' },
+            { type: 'match', q: 'Cocokkan: Organ yang digunakan untuk melihat rambu lalu lintas berwarna merah adalah...', opts: ['Mata', 'Telinga', 'Hidung', 'Lidah', 'Kulit'], ans: 0, exp: 'Mata adalah indra penglihatan.' }
+        ];
+
+        let evalUserAnswers = {};
+        let evalSubmitted = false;
+
+        function renderEvaluasiPage() {
+            const answeredCount = Object.keys(evalUserAnswers).length;
+
+            if (evalSubmitted) {
+                let correctCount = 0;
+                EVAL_QUESTIONS.forEach((q, i) => {
+                    if (evalUserAnswers[i] === q.ans) correctCount++;
+                });
+                // Rumus wajib: jumlah jawaban benar dibagi jumlah soal dikali 100
+                const finalScore = Math.round((correctCount / EVAL_QUESTIONS.length) * 100);
+                appState.lastEvalScore = finalScore;
+                saveState();
+
+                let category = '';
+                let catColor = '';
+                if (finalScore >= 86) {
+                    category = 'Hebat Sekali! 🌟';
+                    catColor = 'text-green-600 bg-green-100 border-green-400';
+                } else if (finalScore >= 76) {
+                    category = 'Bagus! 👍';
+                    catColor = 'text-sky-700 bg-sky-100 border-sky-400';
+                } else if (finalScore >= 60) {
+                    category = 'Terus Berlatih 💪';
+                    catColor = 'text-amber-700 bg-amber-100 border-amber-400';
+                } else {
+                    category = 'Ayo Belajar Kembali 📖';
+                    catColor = 'text-red-700 bg-red-100 border-red-400';
+                }
+
+                return `
+                    ${renderBackHomeBar('Hasil Evaluasi Akhir')}
+
+                    <div class="card-3d p-6 sm:p-8 bg-white text-center mb-6">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">Hasil Evaluasi Panca Indra</h3>
+                        <p class="font-bold text-slate-600 mb-4">Jawaban Benar: <span class="text-green-600 font-extrabold">${correctCount}</span> dari ${EVAL_QUESTIONS.length} soal</p>
+                        <div class="inline-block px-8 py-5 rounded-3xl border-4 ${catColor} mb-4">
+                            <div class="text-5xl sm:text-6xl font-cartoon font-extrabold">${finalScore}</div>
+                            <div class="text-xl font-extrabold mt-1">${category}</div>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 mt-4 no-print">
+                            <button onclick="resetEvaluation()" class="btn-3d btn-orange px-6 py-3 text-base">
+                                🔄 Ulangi Evaluasi
+                            </button>
+                            ${finalScore >= 86 ? `
+                                <button onclick="window.print()" class="btn-3d btn-green px-6 py-3 text-base">
+                                    🖨️ Cetak / Simpan Sertifikat
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    ${finalScore >= 86 ? `
+                        <!-- Sertifikat Sederhana untuk Nilai >= 86 -->
+                        <div class="card-3d print-only-area p-6 sm:p-10 bg-gradient-to-br from-amber-50 via-white to-sky-50 border-8 border-amber-400 text-center mb-8">
+                            <div class="text-5xl mb-2">🏆🎓⭐</div>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-amber-800 tracking-wide">SERTIFIKAT PENGHARGAAN</h2>
+                            <p class="text-sm sm:text-base font-bold text-slate-600 mt-1">Diberikan kepada:</p>
+                            <div class="my-4 max-w-md mx-auto">
+                                <input type="text" class="w-full text-center text-xl sm:text-2xl font-extrabold text-sky-900 border-b-4 border-amber-400 bg-white/80"
+                                    placeholder="Ketik Nama Lengkapmu di Sini..."
+                                    value="${appState.lastEvalName || appState.lkpdData.nama || ''}"
+                                    onchange="appState.lastEvalName = this.value; saveState();">
+                            </div>
+                            <p class="text-base sm:text-lg font-bold text-slate-700 max-w-2xl mx-auto leading-relaxed">
+                                Atas keberhasilannya menyelesaikan pembelajaran dan evaluasi <strong>IPAS Kelas IV: Panca Indra Manusia</strong> dengan predikat <strong>HEBAT SEKALI (Nilai: ${finalScore})</strong>.
+                            </p>
+                            <div class="mt-6 pt-4 border-t-2 border-amber-200 flex flex-col sm:flex-row justify-around items-center gap-4 text-sm font-extrabold text-slate-700">
+                                <div>SDN TAMAN BARU</div>
+                                <div>Guru / Penyusun: Nelvia Ertika Santi</div>
+                                <div>Tahun 2026</div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- Pembahasan Lengkap Semua Soal -->
+                    <div class="space-y-4 no-print">
+                        <h3 class="text-xl font-extrabold text-sky-800">📝 Pembahasan Jawaban:</h3>
+                        ${EVAL_QUESTIONS.map((q, idx) => {
+                            const userAns = evalUserAnswers[idx];
+                            const isCorrect = userAns === q.ans;
+                            return `
+                                <div class="card-3d p-4 sm:p-5 ${isCorrect ? 'bg-green-50 border-green-300' : 'bg-red-50 border-red-300'}">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <p class="font-extrabold text-slate-800">${idx + 1}. ${q.q}</p>
+                                        <span class="px-3 py-1 rounded-full text-xs font-extrabold shrink-0 ${isCorrect ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}">
+                                            ${isCorrect ? 'Benar ✓' : 'Salah ✕'}
+                                        </span>
+                                    </div>
+                                    <p class="text-sm font-bold mt-2">Jawabanmu: <span class="underline">${userAns !== undefined ? q.opts[userAns] : 'Tidak dijawab'}</span> | Kunci Jawaban: <span class="text-green-800 font-extrabold">${q.opts[q.ans]}</span></p>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-1 bg-white/80 p-2.5 rounded-xl">💡 <strong>Pembahasan:</strong> ${q.exp}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            return `
+                ${renderBackHomeBar('Evaluasi Akhir (20 Soal)')}
+
+                <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 mb-5 flex flex-wrap items-center justify-between gap-2">
+                    <p class="font-extrabold text-sky-900">Terjawab: <span class="text-orange-600">${answeredCount}</span> / 20 Soal (10 Pilihan Ganda, 5 Benar-Salah, 5 Mencocokkan)</p>
+                    <button onclick="submitEvaluation()" class="btn-3d btn-green px-5 py-2 text-sm">
+                        ✅ Selesai & Lihat Nilai
+                    </button>
+                </div>
+
+                <div class="space-y-5">
+                    ${EVAL_QUESTIONS.map((q, idx) => {
+                        const badge = q.type === 'pg' ? 'Pilihan Ganda' : (q.type === 'bs' ? 'Benar / Salah' : 'Mencocokkan');
+                        return `
+                            <div class="card-3d p-5 bg-white">
+                                <span class="inline-block px-3 py-0.5 bg-sky-100 text-sky-800 rounded-full text-xs font-extrabold mb-2">Soal ${idx + 1} • ${badge}</span>
+                                <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-3">${q.q}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    ${q.opts.map((opt, oIdx) => {
+                                        const isPicked = evalUserAnswers[idx] === oIdx;
+                                        return `
+                                            <button onclick="pickEvalAnswer(${idx}, ${oIdx})"
+                                                class="text-left p-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base transition
+                                                ${isPicked ? 'bg-sky-600 text-white border-sky-800 shadow-md' : 'bg-sky-50 hover:bg-sky-100 text-slate-800 border-sky-200'}">
+                                                ${String.fromCharCode(65 + oIdx)}. ${opt}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button onclick="submitEvaluation()" class="btn-3d btn-green px-8 py-4 text-xl">
+                        🏆 Kumpulkan Jawaban & Hitung Nilai
+                    </button>
+                </div>
+            `;
+        }
+
+        function pickEvalAnswer(qIdx, oIdx) {
+            playSFX('click');
+            evalUserAnswers[qIdx] = oIdx;
+            renderCurrentPage();
+        }
+
+        function submitEvaluation() {
+            const count = Object.keys(evalUserAnswers).length;
+            if (count < EVAL_QUESTIONS.length) {
+                showModal('Belum Selesai!', `Kamu baru menjawab ${count} dari 20 soal. Ayo lengkapi semua soal terlebih dahulu sebelum melihat nilai!`);
+                return;
+            }
+            playSFX('win');
+            evalSubmitted = true;
+            renderCurrentPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetEvaluation() {
+            playSFX('click');
+            evalUserAnswers = {};
+            evalSubmitted = false;
+            renderCurrentPage();
+        }
+
+        /* ==========================================================================
+           10. HALAMAN BERANDA, PETUNJUK, & PENGEMBANG
+           ========================================================================== */
+        function renderBerandaPage() {
+            const sapaanTeks = "Halo teman-teman hebat! Selamat datang di petualangan lima indra. Siap belajar sambil bermain? Yuk, kita mulai!";
+            return `
+                <div class="card-3d p-6 sm:p-10 bg-gradient-to-br from-sky-400 via-sky-300 to-amber-200 border-4 border-white text-center relative overflow-hidden">
+                    <!-- Dekorasi Awan & Bintang -->
+                    <div class="text-4xl sm:text-5xl flex justify-between opacity-80 mb-2">
+                        <span>☁️</span><span>✨</span><span>🌈</span>
+                    </div>
+
+                    <span class="inline-block px-4 py-1.5 bg-white/90 text-orange-600 rounded-full font-cartoon font-bold text-xs sm:text-sm shadow mb-3">
+                        🏫 SDN TAMAN BARU • IPAS KELAS IV SD
+                    </span>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-[0_4px_0_rgba(3,105,161,0.9)] tracking-wide mb-2">
+                        PETUALANGAN LIMA INDRA HEBAT!
+                    </h1>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-sky-950 bg-yellow-300 inline-block px-5 py-1.5 rounded-full border-2 border-white shadow mb-6">
+                        AYO KENALI PANCA INDRA KITA!
+                    </h2>
+
+                    <!-- Karakter SISI & Tombol Mulai -->
+                    <div class="max-w-3xl mx-auto bg-white/95 rounded-3xl p-5 sm:p-7 border-4 border-sky-200 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
+                        <div class="flex flex-col items-center">
+                            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-b from-yellow-200 to-orange-300 border-4 border-sky-400 flex items-center justify-center shadow-lg animate-float">
+                                <svg viewBox="0 0 100 100" class="w-28 h-28">
+                                    <circle cx="50" cy="54" r="32" fill="#FDE68A"/>
+                                    <path d="M18 48 C18 20, 82 20, 82 48 C78 32, 60 28, 50 32 C40 28, 22 32, 18 48 Z" fill="#451A03"/>
+                                    <circle cx="22" cy="36" r="10" fill="#451A03"/>
+                                    <circle cx="78" cy="36" r="10" fill="#451A03"/>
+                                    <circle cx="38" cy="52" r="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/>
+                                    <circle cx="62" cy="52" r="11" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.5"/>
+                                    <line x1="49" y1="52" x2="51" y2="52" stroke="#0284C7" stroke-width="3.5"/>
+                                    <circle cx="39" cy="52" r="4.5" fill="#1E293B"/>
+                                    <circle cx="61" cy="52" r="4.5" fill="#1E293B"/>
+                                    <path d="M40 68 Q50 77 60 68" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+                                    <path d="M25 86 Q50 78 75 86 L82 100 L18 100 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span class="mt-2 px-3 py-0.5 bg-sky-600 text-white rounded-full font-cartoon text-xs font-bold">SISI • Ilmuwan Cilik</span>
+                        </div>
+
+                        <div class="md:col-span-2 text-left space-y-4">
+                            <div class="bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                                <p class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">
+                                    "${sapaanTeks}"
+                                </p>
+                                <button onclick="speakText('${sapaanTeks}')" class="mt-2 bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1">
+                                    🔊 Dengarkan Sapaan SISI
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="startAdventureAction()" class="btn-3d btn-green px-7 py-3.5 text-lg sm:text-xl animate-glow">
+                                    🚀 MULAI BELAJAR
+                                </button>
+                                <button onclick="navigateTo('petunjuk')" class="btn-3d btn-yellow px-5 py-3.5 text-base">
+                                    🧭 Petunjuk
+                                </button>
+                            </div>
+
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-600">
+                                👩‍🏫 Penyusun: <span class="text-orange-600">Nelvia Ertika Santi</span> • SDN TAMAN BARU
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Ikon 5 Indra -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-8">
+                        ${[
+                            { icon: '👁️', name: 'MATA', sub: 'Penglihatan', idx: 0 },
+                            { icon: '👂', name: 'TELINGA', sub: 'Pendengaran', idx: 1 },
+                            { icon: '👃', name: 'HIDUNG', sub: 'Penciuman', idx: 2 },
+                            { icon: '👅', name: 'LIDAH', sub: 'Pengecap', idx: 3 },
+                            { icon: '🖐️', name: 'KULIT', sub: 'Peraba', idx: 4 }
+                        ].map(item => `
+                            <div onclick="activeMateriIndex=${item.idx}; navigateTo('materi')"
+                                class="card-3d card-3d-hover p-4 bg-white cursor-pointer text-center">
+                                <div class="text-4xl sm:text-5xl mb-1">${item.icon}</div>
+                                <div class="font-cartoon font-extrabold text-base text-sky-900">${item.name}</div>
+                                <div class="text-xs font-bold text-orange-600">${item.sub}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function startAdventureAction() {
+            initAudioContext();
+            toggleBGM(true);
+            speakText("Halo teman-teman hebat! Selamat datang di petualangan lima indra. Siap belajar sambil bermain? Yuk, kita mulai!");
+            setTimeout(() => {
+                navigateTo('materi');
+            }, 600);
+        }
+
+        function renderPetunjukPage() {
+            const panduanText = "Selamat datang di halaman petunjuk. Gunakan menu di bagian atas untuk memilih Materi, Simulasi, Praktikum, Game, LKPD, dan Evaluasi. Klik tombol speaker hijau untuk mendengarkan penjelasan SISI.";
+            return `
+                ${renderBackHomeBar('Petunjuk Penggunaan Media')}
+
+                <div class="card-3d p-6 sm:p-8 bg-white space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+                        <h3 class="text-2xl font-extrabold text-sky-800">🧭 Panduan Belajar Bersama SISI</h3>
+                        <button onclick="speakText('${panduanText}')" class="btn-3d btn-green px-4 py-2 text-sm">
+                            🔊 Bacakan Petunjuk
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 flex gap-3">
+                            <span class="text-3xl">🔊</span>
+                            <div>
+                                <h4 class="font-extrabold text-sky-900 text-lg">1. Fungsi Tombol Suara & Musik</h4>
+                                <p class="text-sm font-semibold text-slate-700">Klik tombol <strong>Putar Suara</strong> pada setiap materi agar SISI membacakan penjelasan. Gunakan tombol <strong>Musik ON/OFF</strong> di kanan atas untuk menyalakan atau mematikan musik latar.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 flex gap-3">
+                            <span class="text-3xl">📚</span>
+                            <div>
+                                <h4 class="font-extrabold text-amber-900 text-lg">2. Cara Membuka Materi</h4>
+                                <p class="text-sm font-semibold text-slate-700">Buka menu <strong>Materi</strong>, lalu pilih salah satu kartu indra (Mata, Telinga, Hidung, Lidah, Kulit). Bacalah penjelasannya dan kerjakan 3 soal kuis kecil di bawahnya.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-green-50 border-2 border-green-200 flex gap-3">
+                            <span class="text-3xl">🔬</span>
+                            <div>
+                                <h4 class="font-extrabold text-green-900 text-lg">3. Simulasi & Praktikum</h4>
+                                <p class="text-sm font-semibold text-slate-700">Coba 5 aktivitas interaktif di menu <strong>Simulasi</strong>. Kemudian lakukan percobaan nyata bersama Bapak/Ibu Guru di menu <strong>Praktikum</strong> dengan mematuhi aturan keselamatan.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-200 flex gap-3">
+                            <span class="text-3xl">🎮</span>
+                            <div>
+                                <h4 class="font-extrabold text-purple-900 text-lg">4. Cara Bermain Game</h4>
+                                <p class="text-sm font-semibold text-slate-700">Pilih salah satu dari 5 permainan seru di menu <strong>Game</strong>. Kumpulkan bintang dan skor tertinggi. Klik <strong>Main Lagi</strong> jika ingin mengulang.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-orange-50 border-2 border-orange-200 flex gap-3">
+                            <span class="text-3xl">📝</span>
+                            <div>
+                                <h4 class="font-extrabold text-orange-900 text-lg">5. Mengisi & Mencetak LKPD</h4>
+                                <p class="text-sm font-semibold text-slate-700">Isi identitas dan hasil pengamatan di menu <strong>LKPD</strong>, klik <strong>SIMPAN JAWABAN</strong>, lalu klik <strong>CETAK LKPD</strong> atau <strong>UNDUH PDF</strong> dengan format kertas A4.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 flex gap-3">
+                            <span class="text-3xl">🏆</span>
+                            <div>
+                                <h4 class="font-extrabold text-rose-900 text-lg">6. Mengerjakan Evaluasi</h4>
+                                <p class="text-sm font-semibold text-slate-700">Kerjakan 20 soal di menu <strong>Evaluasi</strong>. Jika nilaimu minimal <strong>86</strong>, kamu akan mendapatkan <strong>Sertifikat Penghargaan</strong> yang bisa dicetak!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPengembangPage() {
+            return `
+                ${renderBackHomeBar('Profil Pengembang & Referensi')}
+
+                <div class="card-3d p-6 sm:p-8 bg-white space-y-6">
+                    <div class="flex flex-col md:flex-row items-center gap-6 border-b-2 border-slate-100 pb-6">
+                        <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-6xl shadow-lg border-4 border-white shrink-0">
+                            👩‍🏫
+                        </div>
+                        <div class="text-center md:text-left space-y-1">
+                            <span class="inline-block px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-extrabold">PENGEMBANG MEDIA PEMBELAJARAN INTERAKTIF</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Nelvia Ertika Santi</h3>
+                            <p class="text-base font-extrabold text-sky-700">🏫 Unit Kerja: SDN TAMAN BARU</p>
+                            <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-2 text-xs sm:text-sm font-bold">
+                                <span class="px-3 py-1 bg-sky-50 border border-sky-200 rounded-xl">Mata Pelajaran: IPAS</span>
+                                <span class="px-3 py-1 bg-sky-50 border border-sky-200 rounded-xl">Kelas: IV (Empat) SD</span>
+                                <span class="px-3 py-1 bg-sky-50 border border-sky-200 rounded-xl">Materi: Panca Indra Manusia</span>
+                                <span class="px-3 py-1 bg-amber-50 border border-amber-200 rounded-xl">Tahun: 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200">
+                        <h4 class="font-cartoon font-bold text-lg text-sky-900 mb-2">🎯 Tujuan Pengembangan MPI:</h4>
+                        <p class="text-sm sm:text-base font-semibold text-slate-700 leading-relaxed">
+                            Media Pembelajaran Interaktif (MPI) <strong>"Petualangan Lima Indra Hebat!"</strong> dikembangkan untuk membantu peserta didik kelas IV SDN TAMAN BARU memahami struktur, fungsi, cara kerja, dan cara merawat panca indra manusia secara menyenangkan, visual, interaktif, dan bermakna melalui kombinasi narasi suara, simulasi virtual, praktikum terbimbing, permainan edukatif, LKPD digital, dan evaluasi otomatis.
+                        </p>
+                    </div>
+
+                    <div class="bg-amber-50 p-5 rounded-2xl border-2 border-amber-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-cartoon font-bold text-lg text-amber-900">📚 Sumber Referensi (Dapat Diedit Guru):</h4>
+                            <button onclick="saveDevRefs()" class="btn-3d btn-green px-4 py-1.5 text-xs">💾 Simpan Referensi</button>
+                        </div>
+                        <textarea id="devRefsInput" rows="4" class="w-full bg-white text-sm"
+                            onchange="appState.devRefs = this.value; saveState();">${appState.devRefs}</textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveDevRefs() {
+            const val = document.getElementById('devRefsInput').value;
+            appState.devRefs = val;
+            saveState();
+            playSFX('correct');
+            showModal('Referensi Tersimpan', 'Daftar sumber referensi berhasil diperbarui dan disimpan.');
+        }
+
+        /* ==========================================================================
+           11. KARAKTER SISI FLOATING & MODAL BANTUAN
+           ========================================================================== */
+        function toggleSisiBubble() {
+            playSFX('click');
+            const bubble = document.getElementById('sisiSpeechBubble');
+            bubble.classList.toggle('hidden');
+        }
+
+        function nextMotivation() {
+            playSFX('click');
+            appState.motivationIdx = (appState.motivationIdx + 1) % MOTIVATIONS.length;
+            const text = MOTIVATIONS[appState.motivationIdx];
+            document.getElementById('sisiMotivationText').textContent = text;
+            saveState();
+        }
+
+        function speakCurrentMotivation() {
+            const text = document.getElementById('sisiMotivationText').textContent;
+            speakText(text);
+        }
+
+        function showModal(title, htmlContent) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = `<p>${htmlContent}</p>`;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeCustomModal() {
+            playSFX('click');
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        function openHelpModal() {
+            playSFX('click');
+            showModal('Bantuan Cepat SISI 🔬', `
+                <ul class="list-disc list-inside space-y-2 text-sm sm:text-base">
+                    <li>Klik menu di bagian atas layar untuk berpindah halaman belajar.</li>
+                    <li>Tanda centang hijau (<strong>✓</strong>) menandakan menu yang sudah kamu kunjungi.</li>
+                    <li>Gunakan tombol <strong>🔊 Putar Suara</strong> untuk mendengarkan pembacaan materi dalam Bahasa Indonesia.</li>
+                    <li>Semua progres, skor game, dan isian LKPD otomatis tersimpan sementara di browser perangkat ini.</li>
+                </ul>
+            `);
+        }
+
+        /* ==========================================================================
+           12. RENDER UTAMA & INISIALISASI
+           ========================================================================== */
+        function renderCurrentPage() {
+            const container = document.getElementById('appContainer');
+            switch (appState.currentMenu) {
+                case 'beranda': container.innerHTML = renderBerandaPage(); break;
+                case 'petunjuk': container.innerHTML = renderPetunjukPage(); break;
+                case 'materi': container.innerHTML = renderMateriPage(); break;
+                case 'simulasi': container.innerHTML = renderSimulasiPage(); break;
+                case 'praktikum': container.innerHTML = renderPraktikumPage(); break;
+                case 'game': container.innerHTML = renderGamePage(); break;
+                case 'lkpd': container.innerHTML = renderLkpdPage(); break;
+                case 'evaluasi': container.innerHTML = renderEvaluasiPage(); break;
+                case 'pengembang': container.innerHTML = renderPengembangPage(); break;
+                default: container.innerHTML = renderBerandaPage();
+            }
+        }
+
+        window.onload = function () {
+            document.getElementById('sisiMotivationText').textContent = MOTIVATIONS[appState.motivationIdx || 0];
+            updateHeaderStats();
+            renderTopNav();
+            renderCurrentPage();
+        };
+    </script>
+</body>
+</html>
